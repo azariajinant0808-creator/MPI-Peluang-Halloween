@@ -1,0 +1,3635 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALLOWEEN OF PROBABILITY: MYSTERY OF CHANCE — Matematika SMA Kelas XI</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (cute display) + Plus Jakarta Sans (clean readable body/math UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- MathJax v3 for crisp mathematical rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady();
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          colors: {
+            voidBlack: '#090512',
+            deepPurple: '#130926',
+            midnightPurple: '#1c0d36',
+            cardPurple: '#241145',
+            softLavender: '#c99cff',
+            lavenderGlow: '#e2c9ff',
+            pumpkin: '#ff7b1c',
+            pumpkinBright: '#ff9a44',
+            pumpkinDark: '#c85505',
+            spookyMint: '#5ef2c6',
+            spookyRose: '#ff6b9d'
+          },
+          boxShadow: {
+            pumpkin: '0 8px 28px -4px rgba(255, 123, 28, 0.38)',
+            lavender: '0 8px 28px -4px rgba(201, 156, 255, 0.24)',
+            card: '0 14px 36px -8px rgba(5, 2, 12, 0.75)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #090512;
+      --bg-deep: #130926;
+      --bg-mid: #1c0d36;
+      --accent-pumpkin: #ff7b1c;
+      --accent-lavender: #c99cff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: #f6efff;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 123, 28, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(201, 156, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(114, 46, 209, 0.18), transparent 45%),
+        linear-gradient(180deg, #090512 0%, #130926 52%, #0c0618 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d071b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(201, 156, 255, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 123, 28, 0.7);
+    }
+
+    /* Ambient Halloween Animations */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    @keyframes driftBat {
+      0% {
+        transform: translateX(-12vw) translateY(0px) scaleX(1);
+        opacity: 0;
+      }
+      12% { opacity: 0.85; }
+      50% {
+        transform: translateX(52vw) translateY(-18px) scaleX(1);
+        opacity: 0.9;
+      }
+      88% { opacity: 0.85; }
+      100% {
+        transform: translateX(112vw) translateY(6px) scaleX(1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes particleRise {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+      }
+      25% { opacity: 0.75; }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(-130px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes diceTumble {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-16deg) scale(1.12); }
+      50% { transform: rotate(18deg) scale(0.95); }
+      75% { transform: rotate(-10deg) scale(1.08); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes coinFlipAnim {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(540deg) scale(1.14); }
+      100% { transform: rotateY(1080deg) scale(1); }
+    }
+
+    @keyframes sectionEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-section {
+      animation: sectionEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    .animate-dice {
+      animation: diceTumble 0.55s ease-in-out;
+    }
+
+    .animate-coin {
+      animation: coinFlipAnim 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ambient-star {
+      position: fixed;
+      border-radius: 9999px;
+      background: #f3e6ff;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle var(--dur, 3.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .ambient-bat {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: driftBat var(--dur, 18s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .ambient-particle {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      animation: particleRise var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Reduced motion support */
+    body.reduced-motion .ambient-star,
+    body.reduced-motion .ambient-bat,
+    body.reduced-motion .ambient-particle,
+    body.reduced-motion .animate-float,
+    body.reduced-motion .animate-dice,
+    body.reduced-motion .animate-coin {
+      animation: none !important;
+    }
+
+    /* Glassy spooky panels */
+    .spooky-card {
+      background: linear-gradient(155deg, rgba(36, 17, 69, 0.88), rgba(19, 9, 38, 0.94));
+      border: 1px solid rgba(201, 156, 255, 0.22);
+      box-shadow: 0 14px 36px -10px rgba(4, 2, 10, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .spooky-subcard {
+      background: rgba(11, 5, 24, 0.65);
+      border: 1px solid rgba(201, 156, 255, 0.16);
+    }
+
+    .btn-pumpkin {
+      background: linear-gradient(135deg, #ff8b2b 0%, #ff6a00 100%);
+      color: #12061e;
+      font-weight: 700;
+      box-shadow: 0 8px 24px -4px rgba(255, 123, 28, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-pumpkin:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(255, 138, 43, 0.62);
+      filter: brightness(1.05);
+    }
+    .btn-pumpkin:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    .btn-lavender {
+      background: rgba(201, 156, 255, 0.14);
+      color: #f3e7ff;
+      border: 1px solid rgba(201, 156, 255, 0.34);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-lavender:hover {
+      transform: translateY(-2px);
+      background: rgba(201, 156, 255, 0.24);
+      border-color: rgba(255, 123, 28, 0.55);
+    }
+
+    /* Toast notification */
+    #toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: min(92vw, 380px);
+    }
+  </style>
+</head>
+<body class="text-[#f7efff] selection:bg-pumpkin selection:text-voidBlack">
+
+  <!-- Ambient Stars, Drifting Bats & Floating Particles Layer -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-voidBlack/90">
+    <div id="top-progress-bar" class="h-full bg-gradient-to-r from-softLavender via-pumpkinBright to-pumpkin transition-all duration-300" style="width: 0%;"></div>
+  </div>
+
+  <!-- Top Navigation Header (Hidden on Landing Hero or accessible cleanly) -->
+  <header id="main-header" class="sticky top-1.5 z-40 border-b border-softLavender/20 bg-deepPurple/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Mobile Sidebar Toggle -->
+        <button id="btn-open-sidebar" type="button" aria-label="Buka Menu Navigasi"
+          class="lg:hidden rounded-xl border border-softLavender/30 bg-midnightPurple p-2.5 text-softLavender hover:border-pumpkin hover:text-pumpkin transition">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Brand Mark -->
+        <button id="btn-brand-home" type="button" class="flex items-center gap-2.5 text-left group">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-pumpkin to-pumpkinDark shadow-pumpkin group-hover:scale-105 transition">
+            <!-- Cute Pumpkin Icon -->
+            <svg class="h-6 w-6 text-voidBlack" viewBox="0 0 36 36" fill="currentColor">
+              <path d="M17 4c0-1.5 1.3-2.5 2.6-2.5.7 0 1.4.4 1.4 1 0 .6-.5 1-1.1 1-.5 0-.9.3-.9.8v2.2c4.8.4 8.7 4.2 8.7 9.4 0 5.3-4.1 9.5-9.5 9.5h-2.2c-5.4 0-9.5-4.2-9.5-9.5 0-5.1 3.8-8.9 8.5-9.4V4z"/>
+              <circle cx="13.5" cy="14.5" r="1.7" fill="#1c0d36"/>
+              <circle cx="22.5" cy="14.5" r="1.7" fill="#1c0d36"/>
+              <path d="M13 18.8c1.5 1.8 6.5 1.8 8 0" stroke="#1c0d36" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="font-display text-sm sm:text-base font-bold text-white leading-tight truncate">
+              HALLOWEEN OF PROBABILITY
+            </div>
+            <div class="text-[11px] font-medium text-softLavender truncate">
+              Matematika SMA Kelas XI • Peluang
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right Status & Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Progress Pill -->
+        <div class="hidden md:flex items-center gap-2 rounded-full border border-softLavender/25 bg-midnightPurple/90 px-3 py-1.5 text-xs">
+          <span class="text-softLavender">Progres:</span>
+          <span id="header-progress-text" class="font-bold text-pumpkinBright">0%</span>
+        </div>
+
+        <!-- Badges Button -->
+        <button id="btn-open-badges" type="button"
+          class="flex items-center gap-1.5 rounded-xl border border-softLavender/30 bg-midnightPurple/90 px-2.5 py-2 text-xs font-semibold text-lavenderGlow hover:border-pumpkin hover:text-white transition"
+          title="Pencapaian & Badge">
+          <span>🏅</span>
+          <span id="header-badge-count" class="rounded-full bg-pumpkin/25 px-1.5 py-0.5 text-[11px] font-bold text-pumpkinBright">0/6</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btn-toggle-sound" type="button"
+          class="flex items-center gap-1 rounded-xl border border-softLavender/30 bg-midnightPurple/90 px-2.5 py-2 text-xs font-semibold text-softLavender hover:border-pumpkin hover:text-white transition"
+          title="Aktifkan / Matikan Efek Suara">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">Suara</span>
+        </button>
+
+        <!-- Motion Toggle -->
+        <button id="btn-toggle-motion" type="button"
+          class="hidden sm:flex items-center gap-1 rounded-xl border border-softLavender/30 bg-midnightPurple/90 px-2.5 py-2 text-xs font-semibold text-softLavender hover:border-pumpkin hover:text-white transition"
+          title="Mode Gerak Tenang">
+          <span>✨</span>
+          <span id="motion-label">Animasi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shell: Sidebar + Content Area -->
+  <div class="relative z-10 mx-auto flex max-w-7xl gap-5 px-3 py-5 sm:px-5 lg:py-7">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 hidden bg-voidBlack/75 backdrop-blur-xs lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-nav"
+      class="fixed top-0 left-0 z-50 h-full w-72 -translate-x-full overflow-y-auto border-r border-softLavender/20 bg-deepPurple/98 p-4 transition-transform duration-250 lg:static lg:z-10 lg:block lg:h-fit lg:w-68 lg:shrink-0 lg:translate-x-0 lg:rounded-3xl lg:border lg:bg-midnightPurple/85 lg:p-4 lg:sticky lg:top-20">
+      <div class="mb-3 flex items-center justify-between lg:hidden">
+        <span class="font-display text-base font-bold text-pumpkinBright">Menu Petualangan</span>
+        <button id="btn-close-sidebar" type="button" class="rounded-lg border border-softLavender/30 p-1.5 text-softLavender">
+          ✕
+        </button>
+      </div>
+
+      <!-- Student Progress Box in Sidebar -->
+      <div class="mb-4 rounded-2xl border border-softLavender/20 bg-voidBlack/55 p-3.5">
+        <div class="flex items-center justify-between text-xs font-semibold text-softLavender mb-1.5">
+          <span>Kemajuan Belajar</span>
+          <span id="sidebar-progress-pct" class="text-pumpkinBright font-bold">0%</span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-midnightPurple">
+          <div id="sidebar-progress-bar" class="h-full rounded-full bg-gradient-to-r from-softLavender to-pumpkin transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-purple-200/75">
+          <span id="sidebar-visited-count">0/10 bagian dikunjungi</span>
+          <button id="btn-reset-progress" type="button" class="text-pumpkinBright hover:underline">Reset</button>
+        </div>
+      </div>
+
+      <!-- 10 Navigation Items (Landing + 9 Required Main Menu Items) -->
+      <nav aria-label="Navigasi Utama" class="space-y-1">
+        <button data-nav="landing" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-base">🏚️</span>
+          <span>Halaman Pembuka</span>
+        </button>
+
+        <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-softLavender/65">
+          Menu Utama
+        </div>
+
+        <button data-nav="guide" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-xs font-bold text-pumpkinBright">1.</span>
+          <span>Petunjuk Penggunaan</span>
+        </button>
+
+        <button data-nav="objectives" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-xs font-bold text-pumpkinBright">2.</span>
+          <span>Tujuan Pembelajaran</span>
+        </button>
+
+        <button data-nav="material" type="button" class="nav-item w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="flex items-center gap-2.5">
+            <span class="text-xs font-bold text-pumpkinBright">3.</span>
+            <span>Mystery Material</span>
+          </span>
+          <span class="rounded bg-softLavender/15 px-1.5 py-0.5 text-[10px] text-softLavender">A–K</span>
+        </button>
+
+        <button data-nav="examples" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-xs font-bold text-pumpkinBright">4.</span>
+          <span>Example &amp; Solution</span>
+        </button>
+
+        <button data-nav="simulation" type="button" class="nav-item w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="flex items-center gap-2.5">
+            <span class="text-xs font-bold text-pumpkinBright">5.</span>
+            <span>Magic Simulation</span>
+          </span>
+          <span class="rounded bg-pumpkin/20 px-1.5 py-0.5 text-[10px] text-pumpkinBright">5 Lab</span>
+        </button>
+
+        <button data-nav="quiz" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-xs font-bold text-pumpkinBright">6.</span>
+          <span>Halloween Quiz</span>
+        </button>
+
+        <button data-nav="score" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-xs font-bold text-pumpkinBright">7.</span>
+          <span>Mystery Score</span>
+        </button>
+
+        <button data-nav="reflection" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-xs font-bold text-pumpkinBright">8.</span>
+          <span>Reflection Room</span>
+        </button>
+
+        <button data-nav="formulas" type="button" class="nav-item w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition">
+          <span class="text-xs font-bold text-pumpkinBright">9.</span>
+          <span>Formula Book</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Dynamic Workspace -->
+    <main id="workspace-container" class="min-w-0 flex-1 space-y-6">
+
+      <!-- =================================================================== -->
+      <!-- 1. HALAMAN PEMBUKA (LANDING HERO)                                    -->
+      <!-- =================================================================== -->
+      <section id="section-landing" class="page-section animate-section">
+        <div class="spooky-card relative overflow-hidden rounded-3xl p-6 sm:p-10 lg:p-12">
+          <!-- Decorative Glow Orbs -->
+          <div class="pointer-events-none -top-24 -right-24 h-72 w-72 rounded-full bg-pumpkin/20 blur-3xl absolute"></div>
+          <div class="pointer-events-none -bottom-24 -left-24 h-72 w-72 rounded-full bg-softLavender/20 blur-3xl absolute"></div>
+
+          <div class="relative z-10 grid items-center gap-8 lg:grid-cols-12">
+            <!-- Left Hero Text -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 rounded-full border border-pumpkin/40 bg-pumpkin/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-pumpkinBright">
+                <span>🎃 Matematika SMA Kelas XI</span>
+                <span>•</span>
+                <span>Materi: Peluang (Probabilitas)</span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                HALLOWEEN OF <span class="text-pumpkinBright">PROBABILITY</span>
+              </h1>
+
+              <div class="inline-block rounded-2xl border border-softLavender/35 bg-midnightPurple/80 px-4 py-2 font-display text-lg sm:text-2xl font-semibold tracking-wide text-softLavender">
+                MYSTERY OF CHANCE
+              </div>
+
+              <p class="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg font-medium text-purple-100/90">
+                Can You Solve the Mystery of Probability?
+              </p>
+
+              <p class="mx-auto lg:mx-0 max-w-xl text-sm leading-relaxed text-purple-200/75">
+                Jelajahi rumah misterius penuh teka-teki peluang bersama hantu ramah, labu ajaib, kelelawar lucu, dan keranjang permen. Kuasai konsep ruang sampel, frekuensi harapan, komplemen, kejadian saling bebas &amp; bersyarat, serta aturan penjumlahan dan perkalian!
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <button id="btn-start-adventure" type="button" class="btn-pumpkin rounded-2xl px-7 py-3.5 font-display text-base sm:text-lg font-bold flex items-center gap-2.5">
+                  <span>START YOUR ADVENTURE</span>
+                  <span>🎃</span>
+                </button>
+
+                <button id="btn-quick-formula" type="button" class="btn-lavender rounded-2xl px-5 py-3.5 text-sm font-semibold flex items-center gap-2">
+                  <span>📖</span>
+                  <span>Formula Book</span>
+                </button>
+              </div>
+
+              <!-- Quick Feature Badges -->
+              <div class="grid grid-cols-3 gap-2.5 pt-3 max-w-lg mx-auto lg:mx-0">
+                <div class="spooky-subcard rounded-2xl p-3 text-center">
+                  <div class="font-display text-lg font-bold text-pumpkinBright">11 Topik</div>
+                  <div class="text-[11px] text-purple-200/75">Materi A–K Lengkap</div>
+                </div>
+                <div class="spooky-subcard rounded-2xl p-3 text-center">
+                  <div class="font-display text-lg font-bold text-softLavender">5 Simulasi</div>
+                  <div class="text-[11px] text-purple-200/75">Lab Interaktif</div>
+                </div>
+                <div class="spooky-subcard rounded-2xl p-3 text-center">
+                  <div class="font-display text-lg font-bold text-spookyMint">20 Soal</div>
+                  <div class="text-[11px] text-purple-200/75">PG, Essay &amp; Bonus</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Cute Spooky SVG Scene: Haunted House, Smiling Pumpkin, Cute Ghost, Bat & Witch Hat -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="animate-float w-full max-w-md rounded-3xl border border-softLavender/25 bg-voidBlack/50 p-4 shadow-lavender">
+                <svg viewBox="0 0 420 360" class="w-full h-auto" role="img" aria-label="Ilustrasi rumah Halloween lucu, labu tersenyum, dan hantu ramah">
+                  <defs>
+                    <linearGradient id="moonGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fff0bd" />
+                      <stop offset="100%" stop-color="#ffaa4c" />
+                    </linearGradient>
+                    <linearGradient id="houseWall" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#351963" />
+                      <stop offset="100%" stop-color="#1d0c3b" />
+                    </linearGradient>
+                    <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ff8c2e" />
+                      <stop offset="100%" stop-color="#c94f04" />
+                    </linearGradient>
+                    <linearGradient id="pumpkinGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffa147" />
+                      <stop offset="100%" stop-color="#e55d08" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Soft Full Moon -->
+                  <circle cx="332" cy="76" r="42" fill="url(#moonGrad)" opacity="0.92" />
+                  <circle cx="346" cy="64" r="7" fill="#ffe194" opacity="0.55" />
+
+                  <!-- Cute Cartoon Bat -->
+                  <g transform="translate(72, 66)">
+                    <path d="M22 14 C12 2, 2 6, 0 16 C6 15, 10 18, 13 22 C16 19, 19 18, 22 19 Z" fill="#c99cff" />
+                    <path d="M22 14 C32 2, 42 6, 44 16 C38 15, 34 18, 31 22 C28 19, 25 18, 22 19 Z" fill="#c99cff" />
+                    <ellipse cx="22" cy="17" rx="6" ry="7" fill="#29124d" />
+                    <circle cx="20" cy="16" r="1.4" fill="#fff" />
+                    <circle cx="24" cy="16" r="1.4" fill="#fff" />
+                  </g>
+
+                  <!-- Mystical Cute Halloween House -->
+                  <g transform="translate(95, 78)">
+                    <!-- Chimney with Witch Hat Accent -->
+                    <rect x="155" y="12" width="26" height="44" rx="4" fill="#2a1352" stroke="#c99cff" stroke-width="1.5" />
+                    <path d="M148 16 L168 -8 L188 16 Z" fill="#ff7b1c" />
+                    <rect x="144" y="14" width="48" height="5" rx="2.5" fill="#c99cff" />
+
+                    <!-- Main House Body -->
+                    <rect x="34" y="88" width="156" height="122" rx="14" fill="url(#houseWall)" stroke="#c99cff" stroke-width="2" />
+                    <!-- Pitched Roof -->
+                    <path d="M18 94 L112 28 L206 94 Z" fill="url(#roofGrad)" stroke="#ffd09e" stroke-width="1.8" />
+
+                    <!-- Glowing Round Attic Window -->
+                    <circle cx="112" cy="68" r="14" fill="#ffcf6e" stroke="#29124d" stroke-width="2.5" />
+                    <path d="M112 54 V82 M98 68 H126" stroke="#29124d" stroke-width="2" />
+
+                    <!-- Arched Door -->
+                    <path d="M94 210 V156 A18 18 0 0 1 130 156 V210 Z" fill="#130728" stroke="#ff9a44" stroke-width="2" />
+                    <circle cx="123" cy="184" r="2.5" fill="#ffcf6e" />
+
+                    <!-- Side Windows -->
+                    <rect x="52" y="114" width="28" height="28" rx="6" fill="#ffcf6e" stroke="#29124d" stroke-width="2" />
+                    <rect x="144" y="114" width="28" height="28" rx="6" fill="#ffcf6e" stroke="#29124d" stroke-width="2" />
+                  </g>
+
+                  <!-- Ground Lawn -->
+                  <path d="M0 296 Q105 280 210 296 T420 292 L420 360 L0 360 Z" fill="#1c0d36" />
+                  <path d="M0 296 Q105 280 210 296 T420 292" fill="none" stroke="#c99cff" stroke-width="2" opacity="0.45" />
+
+                  <!-- Friendly Smiling Ghost on Left -->
+                  <g transform="translate(46, 198)">
+                    <path d="M10 62 V28 A24 24 0 0 1 58 28 V62 L50 56 L42 62 L34 56 L26 62 L18 56 Z" fill="#f7efff" stroke="#c99cff" stroke-width="2" />
+                    <circle cx="26" cy="28" r="3.5" fill="#1c0d36" />
+                    <circle cx="42" cy="28" r="3.5" fill="#1c0d36" />
+                    <circle cx="20" cy="34" r="3.5" fill="#ff8fb8" opacity="0.7" />
+                    <circle cx="48" cy="34" r="3.5" fill="#ff8fb8" opacity="0.7" />
+                    <path d="M29 35 Q34 40 39 35" stroke="#1c0d36" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                  </g>
+
+                  <!-- Cute Smiling Pumpkin on Right -->
+                  <g transform="translate(262, 212)">
+                    <path d="M44 10 C44 2 52 0 55 4" stroke="#6ee7b7" stroke-width="4" stroke-linecap="round" fill="none" />
+                    <ellipse cx="26" cy="38" rx="18" ry="24" fill="#e65c00" />
+                    <ellipse cx="70" cy="38" rx="18" ry="24" fill="#e65c00" />
+                    <ellipse cx="48" cy="38" rx="22" ry="26" fill="url(#pumpkinGrad)" />
+                    <!-- Happy Eyes & Smile -->
+                    <circle cx="39" cy="34" r="3.4" fill="#1c0d36" />
+                    <circle cx="57" cy="34" r="3.4" fill="#1c0d36" />
+                    <path d="M38 44 Q48 53 58 44" stroke="#1c0d36" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                    <circle cx="33" cy="40" r="3" fill="#ff6b9d" opacity="0.65" />
+                    <circle cx="63" cy="40" r="3" fill="#ff6b9d" opacity="0.65" />
+                  </g>
+
+                  <!-- Sweet Candies Accent -->
+                  <g transform="translate(178, 286)">
+                    <rect x="0" y="6" width="20" height="12" rx="6" fill="#ff6b9d" />
+                    <polygon points="0,12 -7,6 -7,18" fill="#ff6b9d" />
+                    <polygon points="20,12 27,6 27,18" fill="#ff6b9d" />
+
+                    <rect x="44" y="6" width="20" height="12" rx="6" fill="#c99cff" />
+                    <polygon points="44,12 37,6 37,18" fill="#c99cff" />
+                    <polygon points="64,12 71,6 71,18" fill="#c99cff" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2. PETUNJUK PENGGUNAAN                                              -->
+      <!-- =================================================================== -->
+      <section id="section-guide" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softLavender/20 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">1. Petunjuk Penggunaan</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Panduan Menjelajahi Mystery of Chance 🧭
+              </h2>
+            </div>
+            <span class="rounded-full bg-softLavender/15 px-3.5 py-1.5 text-xs font-semibold text-softLavender">
+              Matematika SMA Kelas XI
+            </span>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-7">
+            <div class="spooky-subcard rounded-2xl p-4">
+              <div class="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-pumpkin/20 font-display text-base font-bold text-pumpkinBright">1</div>
+              <h3 class="font-display text-base font-bold text-white mb-1">Pelajari Tujuan &amp; Materi</h3>
+              <p class="text-xs sm:text-sm text-purple-200/80 leading-relaxed">
+                Mulailah dari Tujuan Pembelajaran lalu buka <strong>Mystery Material (A–K)</strong> secara berurutan. Setiap topik memuat konsep, rumus, simbol, ilustrasi, dan contoh soal.
+              </p>
+            </div>
+
+            <div class="spooky-subcard rounded-2xl p-4">
+              <div class="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-softLavender/20 font-display text-base font-bold text-softLavender">2</div>
+              <h3 class="font-display text-base font-bold text-white mb-1">Uji di Example &amp; Simulation</h3>
+              <p class="text-xs sm:text-sm text-purple-200/80 leading-relaxed">
+                Perdalam pemahaman lewat kumpulan contoh soal lalu bereksperimenlah di <strong>Magic Simulation</strong> (Dadu, Koin Labu, Keranjang Permen, Diagram Venn, dan Pohon Peluang).
+              </p>
+            </div>
+
+            <div class="spooky-subcard rounded-2xl p-4">
+              <div class="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-spookyMint/20 font-display text-base font-bold text-spookyMint">3</div>
+              <h3 class="font-display text-base font-bold text-white mb-1">Kerjakan Kuis &amp; Evaluasi</h3>
+              <p class="text-xs sm:text-sm text-purple-200/80 leading-relaxed">
+                Selesaikan 10 soal pilihan ganda, 7 soal essay dengan rubrik penilaian, dan 3 soal bonus <em>Mystery Challenge</em>. Pantau nilai akhir di <strong>Mystery Score</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="spooky-subcard rounded-2xl p-4 space-y-2">
+              <h3 class="font-display text-base font-bold text-pumpkinBright">💡 Tips Belajar Efektif</h3>
+              <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-purple-200/80">
+                <li>Bandingkan hasil percobaan acak pada simulasi dengan nilai peluang teoretis.</li>
+                <li>Perhatikan apakah suatu pengambilan dilakukan <em>dengan pengembalian</em> atau <em>tanpa pengembalian</em>.</li>
+                <li>Gunakan <strong>Formula Book</strong> kapan saja saat butuh mengingat kembali rumus peluang.</li>
+              </ul>
+            </div>
+
+            <div class="spooky-subcard rounded-2xl p-4 space-y-2">
+              <h3 class="font-display text-base font-bold text-softLavender">⚙️ Fitur Pendukung</h3>
+              <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-purple-200/80">
+                <li>Progres, jawaban kuis, badge, dan refleksi tersimpan otomatis di browser (<code>localStorage</code>).</li>
+                <li>Efek suara interaktif dan animasi latar dapat diatur melalui tombol di header.</li>
+                <li>Gunakan tombol <strong>Kembali</strong> dan <strong>Selanjutnya</strong> di bagian bawah halaman untuk navigasi mulus.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. TUJUAN PEMBELAJARAN                                              -->
+      <!-- =================================================================== -->
+      <section id="section-objectives" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="border-b border-softLavender/20 pb-4 mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">2. Tujuan Pembelajaran</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+              Target Kompetensi Peluang 🎯
+            </h2>
+            <p class="text-sm text-purple-200/75 mt-1">
+              Setelah mempelajari media pembelajaran ini, murid diharapkan mencapai tujuan berikut:
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="spooky-subcard flex items-start gap-4 rounded-2xl p-5 border-l-4 border-l-pumpkin">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-pumpkin text-voidBlack font-display text-lg font-bold">
+                1
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Tujuan Pembelajaran 1</h3>
+                <p class="text-sm sm:text-base text-purple-100 mt-1">
+                  Murid mampu menentukan peluang kejadian saling bebas dan kejadian bersyarat.
+                </p>
+              </div>
+            </div>
+
+            <div class="spooky-subcard flex items-start gap-4 rounded-2xl p-5 border-l-4 border-l-softLavender">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-softLavender text-voidBlack font-display text-lg font-bold">
+                2
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Tujuan Pembelajaran 2</h3>
+                <p class="text-sm sm:text-base text-purple-100 mt-1">
+                  Murid mampu menyelesaikan masalah menggunakan aturan penjumlahan dan perkalian.
+                </p>
+              </div>
+            </div>
+
+            <div class="spooky-subcard flex items-start gap-4 rounded-2xl p-5 border-l-4 border-l-spookyMint">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-spookyMint text-voidBlack font-display text-lg font-bold">
+                3
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Tujuan Pembelajaran 3</h3>
+                <p class="text-sm sm:text-base text-purple-100 mt-1">
+                  Murid mampu menghitung peluang dua kejadian saling lepas dan tidak saling lepas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. MYSTERY MATERIAL (MATERI PEMBELAJARAN A - K)                     -->
+      <!-- =================================================================== -->
+      <section id="section-material" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softLavender/20 pb-4 mb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">3. Mystery Material</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Materi Peluang Lengkap (A–K) 📚
+              </h2>
+            </div>
+            <div class="text-xs font-semibold text-softLavender">
+              Materi dipelajari: <span id="material-read-count" class="text-pumpkinBright font-bold">0/11</span>
+            </div>
+          </div>
+
+          <!-- Topic Selector Pills A - K -->
+          <div id="material-tabs" class="flex flex-wrap gap-1.5 sm:gap-2 mb-6" role="tablist" aria-label="Daftar Materi Peluang"></div>
+
+          <!-- Active Material Content Container -->
+          <div id="material-detail-view" class="space-y-6"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. EXAMPLE & SOLUTION (CONTOH SOAL)                                 -->
+      <!-- =================================================================== -->
+      <section id="section-examples" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-softLavender/20 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">4. Example &amp; Solution</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Bank Contoh Soal &amp; Pembahasan Langkah demi Langkah 🎃
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="example-filter" class="text-xs font-semibold text-softLavender">Filter Topik:</label>
+              <select id="example-filter"
+                class="rounded-xl border border-softLavender/30 bg-midnightPurple px-3 py-2 text-xs sm:text-sm font-medium text-white focus:border-pumpkin focus:outline-none">
+                <option value="ALL">Semua Topik (A–K)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="examples-list" class="space-y-5"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. MAGIC SIMULATION (5 INTERACTIVE SIMULATIONS)                      -->
+      <!-- =================================================================== -->
+      <section id="section-simulation" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softLavender/20 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">5. Magic Simulation</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Laboratorium Simulasi Peluang Interaktif 🧪✨
+              </h2>
+            </div>
+          </div>
+
+          <!-- Simulation Sub-tabs (A - E) -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-7">
+            <button data-sim-tab="dice" type="button" class="sim-tab-btn rounded-2xl border px-3 py-2.5 text-left transition">
+              <div class="text-xs font-bold text-pumpkinBright">A. MAGIC DICE</div>
+              <div class="text-[11px] text-purple-200/80">Frekuensi Relatif</div>
+            </button>
+            <button data-sim-tab="coin" type="button" class="sim-tab-btn rounded-2xl border px-3 py-2.5 text-left transition">
+              <div class="text-xs font-bold text-pumpkinBright">B. PUMPKIN COIN</div>
+              <div class="text-[11px] text-purple-200/80">Labu vs Kelelawar</div>
+            </button>
+            <button data-sim-tab="basket" type="button" class="sim-tab-btn rounded-2xl border px-3 py-2.5 text-left transition">
+              <div class="text-xs font-bold text-pumpkinBright">C. CANDY BASKET</div>
+              <div class="text-[11px] text-purple-200/80">Bebas &amp; Bersyarat</div>
+            </button>
+            <button data-sim-tab="venn" type="button" class="sim-tab-btn rounded-2xl border px-3 py-2.5 text-left transition">
+              <div class="text-xs font-bold text-pumpkinBright">D. GHOST VENN</div>
+              <div class="text-[11px] text-purple-200/80">Lepas &amp; Tak Lepas</div>
+            </button>
+            <button data-sim-tab="tree" type="button" class="sim-tab-btn rounded-2xl border px-3 py-2.5 text-left transition col-span-2 sm:col-span-1">
+              <div class="text-xs font-bold text-pumpkinBright">E. MYSTERY TREE</div>
+              <div class="text-[11px] text-purple-200/80">Pohon Peluang</div>
+            </button>
+          </div>
+
+          <!-- SIM A: MAGIC DICE -->
+          <div id="sim-panel-dice" class="sim-panel space-y-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="lg:col-span-5 spooky-subcard rounded-2xl p-5 flex flex-col items-center justify-between text-center space-y-4">
+                <div class="w-full flex items-center justify-between">
+                  <span class="font-display text-base font-bold text-white">🎲 Magic Dice</span>
+                  <button id="btn-reset-dice" type="button" class="rounded-lg border border-softLavender/30 px-2.5 py-1 text-xs text-softLavender hover:border-pumpkin hover:text-white">
+                    Ulangi Simulasi
+                  </button>
+                </div>
+
+                <!-- Virtual Die Visual -->
+                <div id="dice-visual" class="flex h-28 w-28 items-center justify-center rounded-3xl border-2 border-pumpkinBright bg-gradient-to-br from-cardPurple to-voidBlack shadow-pumpkin">
+                  <span id="dice-face-num" class="font-display text-5xl font-bold text-pumpkinBright">?</span>
+                </div>
+
+                <p id="dice-status-text" class="text-xs sm:text-sm text-purple-200/85">
+                  Lempar dadu ajaib untuk melihat angka yang muncul dan membandingkan frekuensi relatif dengan peluang teoretis $\frac{1}{6} \approx 0{,}167$.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-2.5 w-full">
+                  <button id="btn-roll-dice-1" type="button" class="btn-pumpkin rounded-xl px-4 py-2.5 text-sm font-bold flex-1">
+                    Lempar 1x
+                  </button>
+                  <button id="btn-roll-dice-10" type="button" class="btn-lavender rounded-xl px-4 py-2.5 text-sm font-semibold">
+                    Lempar 10x
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-4">
+                <div class="spooky-subcard rounded-2xl p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display text-base font-bold text-white">Frekuensi Relatif vs Peluang Teoretis ($1/6 \approx 16{,}7\%$)</h3>
+                    <span class="text-xs text-softLavender">Total Lemparan: <strong id="dice-total-rolls" class="text-pumpkinBright">0</strong></span>
+                  </div>
+                  <div id="dice-freq-table" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs"></div>
+                </div>
+
+                <div class="spooky-subcard rounded-2xl p-4">
+                  <h3 class="font-display text-sm font-bold text-softLavender mb-2">Riwayat Pelemparan Dadu</h3>
+                  <div id="dice-history" class="flex flex-wrap gap-1.5 min-h-9 text-xs text-purple-200/70">
+                    Belum ada riwayat lemparan.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIM B: PUMPKIN COIN -->
+          <div id="sim-panel-coin" class="sim-panel hidden space-y-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="lg:col-span-5 spooky-subcard rounded-2xl p-5 flex flex-col items-center justify-between text-center space-y-4">
+                <div class="w-full flex items-center justify-between">
+                  <span class="font-display text-base font-bold text-white">🪙 Pumpkin Coin</span>
+                  <button id="btn-reset-coin" type="button" class="rounded-lg border border-softLavender/30 px-2.5 py-1 text-xs text-softLavender hover:border-pumpkin hover:text-white">
+                    Ulangi Simulasi
+                  </button>
+                </div>
+
+                <!-- Virtual Coin SVG -->
+                <div id="coin-visual" class="flex h-32 w-32 items-center justify-center rounded-full border-4 border-pumpkinBright bg-gradient-to-br from-midnightPurple to-cardPurple shadow-lavender">
+                  <div id="coin-face-content" class="flex flex-col items-center">
+                    <span class="text-4xl">🎃</span>
+                    <span class="font-display text-xs font-bold text-pumpkinBright mt-1">LABU</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2.5 w-full">
+                  <button id="btn-flip-coin-1" type="button" class="btn-pumpkin rounded-xl px-4 py-2.5 text-sm font-bold flex-1">
+                    Lempar Koin 1x
+                  </button>
+                  <button id="btn-flip-coin-10" type="button" class="btn-lavender rounded-xl px-4 py-2.5 text-sm font-semibold">
+                    Lempar 10x
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="spooky-subcard rounded-2xl p-3.5 text-center">
+                    <div class="text-xs text-softLavender">Sisi Labu (🎃)</div>
+                    <div id="coin-pumpkin-count" class="font-display text-2xl font-bold text-pumpkinBright mt-1">0</div>
+                    <div id="coin-pumpkin-rel" class="text-[11px] text-purple-200/75">f_rel = 0,00</div>
+                  </div>
+                  <div class="spooky-subcard rounded-2xl p-3.5 text-center">
+                    <div class="text-xs text-softLavender">Sisi Kelelawar (🦇)</div>
+                    <div id="coin-bat-count" class="font-display text-2xl font-bold text-softLavender mt-1">0</div>
+                    <div id="coin-bat-rel" class="text-[11px] text-purple-200/75">f_rel = 0,00</div>
+                  </div>
+                  <div class="spooky-subcard rounded-2xl p-3.5 text-center">
+                    <div class="text-xs text-softLavender">Total Lemparan</div>
+                    <div id="coin-total-count" class="font-display text-2xl font-bold text-spookyMint mt-1">0</div>
+                    <div class="text-[11px] text-purple-200/75">Teoretis: $\frac{1}{2}$</div>
+                  </div>
+                </div>
+
+                <div class="spooky-subcard rounded-2xl p-4">
+                  <h3 class="font-display text-sm font-bold text-softLavender mb-2">Riwayat Lemparan Koin</h3>
+                  <div id="coin-history" class="flex flex-wrap gap-1.5 min-h-8 text-xs text-purple-200/70">
+                    Belum ada lemparan koin.
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-softLavender/25 bg-softLavender/10 p-4 text-xs sm:text-sm text-purple-100 leading-relaxed">
+                  <strong class="font-display text-pumpkinBright">Konsep Kejadian Saling Bebas:</strong>
+                  Hasil lemparan koin pertama tidak memengaruhi hasil lemparan koin kedua. Jika koin dilempar dua kali, peluang muncul Labu pada lemparan pertama dan Kelelawar pada lemparan kedua adalah $P(\text{Labu}_1 \cap \text{Kelelawar}_2) = \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIM C: CANDY BASKET -->
+          <div id="sim-panel-basket" class="sim-panel hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-display text-lg font-bold text-white">🍬 Candy Basket — Pengambilan Dua Kali</h3>
+              <button id="btn-reset-basket" type="button" class="rounded-lg border border-softLavender/30 px-3 py-1.5 text-xs text-softLavender hover:border-pumpkin hover:text-white">
+                Ulangi Simulasi
+              </button>
+            </div>
+
+            <!-- Controls: Candy Counts & Replacement Mode -->
+            <div class="grid gap-4 md:grid-cols-4">
+              <div class="spooky-subcard rounded-2xl p-3.5">
+                <label for="basket-red-input" class="block text-xs font-bold text-spookyRose mb-1">Permen Merah (🔴)</label>
+                <input id="basket-red-input" type="number" min="0" max="20" value="4"
+                  class="w-full rounded-xl border border-softLavender/30 bg-voidBlack px-3 py-2 text-sm font-bold text-white" />
+              </div>
+              <div class="spooky-subcard rounded-2xl p-3.5">
+                <label for="basket-purple-input" class="block text-xs font-bold text-softLavender mb-1">Permen Ungu (🟣)</label>
+                <input id="basket-purple-input" type="number" min="0" max="20" value="3"
+                  class="w-full rounded-xl border border-softLavender/30 bg-voidBlack px-3 py-2 text-sm font-bold text-white" />
+              </div>
+              <div class="spooky-subcard rounded-2xl p-3.5">
+                <label for="basket-white-input" class="block text-xs font-bold text-white mb-1">Permen Putih (⚪)</label>
+                <input id="basket-white-input" type="number" min="0" max="20" value="3"
+                  class="w-full rounded-xl border border-softLavender/30 bg-voidBlack px-3 py-2 text-sm font-bold text-white" />
+              </div>
+              <div class="spooky-subcard rounded-2xl p-3.5">
+                <label for="basket-mode-select" class="block text-xs font-bold text-pumpkinBright mb-1">Mode Pengambilan</label>
+                <select id="basket-mode-select"
+                  class="w-full rounded-xl border border-softLavender/30 bg-voidBlack px-3 py-2 text-xs sm:text-sm font-semibold text-white">
+                  <option value="with">Dengan Pengembalian</option>
+                  <option value="without">Tanpa Pengembalian</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Draw Buttons -->
+            <div class="flex flex-wrap gap-3">
+              <button id="btn-draw-first" type="button" class="btn-pumpkin rounded-xl px-5 py-2.5 text-sm font-bold">
+                1. Ambil Permen Pertama
+              </button>
+              <button id="btn-draw-second" type="button" class="btn-lavender rounded-xl px-5 py-2.5 text-sm font-semibold">
+                2. Ambil Permen Kedua
+              </button>
+              <button id="btn-draw-both" type="button" class="rounded-xl border border-spookyMint/40 bg-spookyMint/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-spookyMint hover:bg-spookyMint/25 transition">
+                Ambil Sekaligus (1 &amp; 2)
+              </button>
+            </div>
+
+            <!-- Basket State & Probability Analysis -->
+            <div id="basket-status-box" class="grid gap-4 lg:grid-cols-2"></div>
+          </div>
+
+          <!-- SIM D: GHOST VENN DIAGRAM -->
+          <div id="sim-panel-venn" class="sim-panel hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-display text-lg font-bold text-white">👻 Ghost Venn Diagram — Kejadian Saling Lepas &amp; Tidak Saling Lepas</h3>
+              <button id="btn-reset-venn" type="button" class="rounded-lg border border-softLavender/30 px-3 py-1.5 text-xs text-softLavender hover:border-pumpkin hover:text-white">
+                Ulangi Simulasi
+              </button>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-12 items-center">
+              <!-- Controls -->
+              <div class="lg:col-span-5 space-y-4 spooky-subcard rounded-2xl p-5">
+                <div>
+                  <label class="block text-xs font-bold text-pumpkinBright mb-1.5">Jenis Hubungan Kejadian</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button id="btn-venn-disjoint" type="button" class="rounded-xl border px-3 py-2 text-xs font-bold transition">
+                      Saling Lepas ($P(A\cap B)=0$)
+                    </button>
+                    <button id="btn-venn-overlapping" type="button" class="rounded-xl border px-3 py-2 text-xs font-bold transition">
+                      Tidak Saling Lepas
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-pumpkinBright">Peluang Kejadian A, $P(A)$</span>
+                    <span id="venn-pa-val" class="font-bold text-white">0.40</span>
+                  </div>
+                  <input id="venn-pa-slider" type="range" min="0.05" max="0.80" step="0.05" value="0.40" class="w-full accent-pumpkin" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-softLavender">Peluang Kejadian B, $P(B)$</span>
+                    <span id="venn-pb-val" class="font-bold text-white">0.35</span>
+                  </div>
+                  <input id="venn-pb-slider" type="range" min="0.05" max="0.80" step="0.05" value="0.35" class="w-full accent-softLavender" />
+                </div>
+
+                <div id="venn-overlap-control">
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-spookyRose">Irisan $P(A \cap B)$</span>
+                    <span id="venn-pab-val" class="font-bold text-spookyRose">0.15</span>
+                  </div>
+                  <input id="venn-pab-slider" type="range" min="0" max="0.35" step="0.05" value="0.15" class="w-full accent-pink-400" />
+                </div>
+
+                <div id="venn-formula-summary" class="rounded-xl border border-softLavender/20 bg-voidBlack/70 p-3.5 text-xs sm:text-sm space-y-1.5"></div>
+              </div>
+
+              <!-- Interactive SVG Venn Diagram -->
+              <div class="lg:col-span-7 spooky-subcard rounded-2xl p-4 flex flex-col items-center">
+                <svg id="venn-svg" viewBox="0 0 440 270" class="w-full max-w-lg h-auto" role="img" aria-label="Diagram Venn dua lingkaran kejadian A dan B">
+                  <!-- Sample Space Box S -->
+                  <rect x="18" y="16" width="404" height="238" rx="20" fill="#120826" stroke="#c99cff" stroke-width="2" />
+                  <text x="36" y="42" fill="#c99cff" font-size="14" font-weight="bold">S (Ruang Sampel: P(S) = 1,00)</text>
+
+                  <!-- Circle A -->
+                  <circle id="venn-circle-a" cx="175" cy="142" r="76" fill="rgba(255, 123, 28, 0.34)" stroke="#ff7b1c" stroke-width="2.5" />
+                  <text id="venn-label-a" x="128" y="62" fill="#ff9a44" font-size="14" font-weight="bold">Kejadian A</text>
+
+                  <!-- Circle B -->
+                  <circle id="venn-circle-b" cx="265" cy="142" r="76" fill="rgba(201, 156, 255, 0.30)" stroke="#c99cff" stroke-width="2.5" />
+                  <text id="venn-label-b" x="285" y="62" fill="#e2c9ff" font-size="14" font-weight="bold">Kejadian B</text>
+
+                  <!-- Highlighted Intersection Marker -->
+                  <ellipse id="venn-intersection-highlight" cx="220" cy="142" rx="22" ry="52" fill="#ff6b9d" opacity="0.55" />
+                  <text id="venn-text-inter" x="220" y="146" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">A∩B</text>
+
+                  <!-- Value Labels inside circles -->
+                  <text id="venn-text-only-a" x="142" y="146" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">0.25</text>
+                  <text id="venn-text-only-b" x="298" y="146" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">0.20</text>
+                </svg>
+
+                <div class="mt-2 flex flex-wrap items-center justify-center gap-4 text-xs">
+                  <span class="flex items-center gap-1.5"><span class="h-3 w-3 rounded-full bg-pumpkin inline-block"></span> Lingkaran A</span>
+                  <span class="flex items-center gap-1.5"><span class="h-3 w-3 rounded-full bg-softLavender inline-block"></span> Lingkaran B</span>
+                  <span class="flex items-center gap-1.5"><span class="h-3 w-3 rounded-full bg-spookyRose inline-block"></span> Daerah Irisan ($A \cap B$)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIM E: MYSTERY TREE -->
+          <div id="sim-panel-tree" class="sim-panel hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">🌳 Mystery Tree — Diagram Pohon Pengambilan Permen Tanpa Pengembalian</h3>
+                <p class="text-xs sm:text-sm text-purple-200/80">
+                  Misalkan di keranjang Halloween terdapat <strong>4 permen Labu (L)</strong> dan <strong>2 permen Hantu (H)</strong> (total 6 permen). Diambil 2 permen satu per satu <strong>tanpa pengembalian</strong>.
+                </p>
+              </div>
+              <button id="btn-reset-tree" type="button" class="rounded-lg border border-softLavender/30 px-3 py-1.5 text-xs text-softLavender hover:border-pumpkin hover:text-white">
+                Ulangi Simulasi
+              </button>
+            </div>
+
+            <!-- Interactive Branch Selector -->
+            <div class="flex flex-wrap gap-2">
+              <button data-tree-path="LL" type="button" class="tree-path-btn rounded-xl border px-3.5 py-2 text-xs font-bold transition">
+                Jalur 1: Labu lalu Labu (L, L)
+              </button>
+              <button data-tree-path="LH" type="button" class="tree-path-btn rounded-xl border px-3.5 py-2 text-xs font-bold transition">
+                Jalur 2: Labu lalu Hantu (L, H)
+              </button>
+              <button data-tree-path="HL" type="button" class="tree-path-btn rounded-xl border px-3.5 py-2 text-xs font-bold transition">
+                Jalur 3: Hantu lalu Labu (H, L)
+              </button>
+              <button data-tree-path="HH" type="button" class="tree-path-btn rounded-xl border px-3.5 py-2 text-xs font-bold transition">
+                Jalur 4: Hantu lalu Hantu (H, H)
+              </button>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-7 spooky-subcard rounded-2xl p-4 overflow-x-auto">
+                <svg viewBox="0 0 520 300" class="w-full min-w-[420px] h-auto" role="img" aria-label="Diagram pohon peluang pengambilan permen tanpa pengembalian">
+                  <!-- Start Node -->
+                  <circle cx="48" cy="150" r="22" fill="#ff7b1c" />
+                  <text x="48" y="155" text-anchor="middle" fill="#12061e" font-size="12" font-weight="bold">Mulai</text>
+
+                  <!-- Stage 1 Branches -->
+                  <!-- To L1 -->
+                  <line id="edge-1-L" x1="70" y1="142" x2="195" y2="75" stroke="#c99cff" stroke-width="2.5" />
+                  <text x="112" y="96" fill="#ff9a44" font-size="12" font-weight="bold">P(L1) = 4/6</text>
+
+                  <!-- To H1 -->
+                  <line id="edge-1-H" x1="70" y1="158" x2="195" y2="225" stroke="#c99cff" stroke-width="2.5" />
+                  <text x="110" y="214" fill="#e2c9ff" font-size="12" font-weight="bold">P(H1) = 2/6</text>
+
+                  <!-- Stage 1 Nodes -->
+                  <circle cx="212" cy="75" r="20" fill="#2c1456" stroke="#ff7b1c" stroke-width="2.5" />
+                  <text x="212" y="80" text-anchor="middle" fill="#ff9a44" font-size="13" font-weight="bold">L1</text>
+
+                  <circle cx="212" cy="225" r="20" fill="#2c1456" stroke="#c99cff" stroke-width="2.5" />
+                  <text x="212" y="230" text-anchor="middle" fill="#e2c9ff" font-size="13" font-weight="bold">H1</text>
+
+                  <!-- Stage 2 Branches from L1 (remaining: 3 L, 2 H, total 5) -->
+                  <line id="edge-2-LL" x1="232" y1="68" x2="365" y2="38" stroke="#c99cff" stroke-width="2.2" />
+                  <text x="262" y="42" fill="#ff9a44" font-size="11" font-weight="bold">P(L2|L1) = 3/5</text>
+
+                  <line id="edge-2-LH" x1="232" y1="82" x2="365" y2="115" stroke="#c99cff" stroke-width="2.2" />
+                  <text x="262" y="114" fill="#e2c9ff" font-size="11" font-weight="bold">P(H2|L1) = 2/5</text>
+
+                  <!-- Stage 2 Branches from H1 (remaining: 4 L, 1 H, total 5) -->
+                  <line id="edge-2-HL" x1="232" y1="218" x2="365" y2="185" stroke="#c99cff" stroke-width="2.2" />
+                  <text x="262" y="188" fill="#ff9a44" font-size="11" font-weight="bold">P(L2|H1) = 4/5</text>
+
+                  <line id="edge-2-HH" x1="232" y1="232" x2="365" y2="265" stroke="#c99cff" stroke-width="2.2" />
+                  <text x="262" y="264" fill="#e2c9ff" font-size="11" font-weight="bold">P(H2|H1) = 1/5</text>
+
+                  <!-- Leaf Outcomes -->
+                  <rect id="leaf-LL" x="372" y="20" width="132" height="34" rx="10" fill="#180b33" stroke="#ff7b1c" stroke-width="1.8" />
+                  <text x="438" y="42" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">(L, L): 12/30</text>
+
+                  <rect id="leaf-LH" x="372" y="98" width="132" height="34" rx="10" fill="#180b33" stroke="#c99cff" stroke-width="1.8" />
+                  <text x="438" y="120" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">(L, H): 8/30</text>
+
+                  <rect id="leaf-HL" x="372" y="168" width="132" height="34" rx="10" fill="#180b33" stroke="#c99cff" stroke-width="1.8" />
+                  <text x="438" y="190" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">(H, L): 8/30</text>
+
+                  <rect id="leaf-HH" x="372" y="248" width="132" height="34" rx="10" fill="#180b33" stroke="#c99cff" stroke-width="1.8" />
+                  <text x="438" y="270" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">(H, H): 2/30</text>
+                </svg>
+              </div>
+
+              <div id="tree-detail-card" class="lg:col-span-5 spooky-subcard rounded-2xl p-5 space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 7. HALLOWEEN QUIZ (10 PG + 7 ESSAY + 3 MYSTERY CHALLENGE BONUS)      -->
+      <!-- =================================================================== -->
+      <section id="section-quiz" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-softLavender/20 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">6. Halloween Quiz</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Kuis Misteri Peluang (PG, Essay &amp; Bonus) 🧩
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-go-score-from-quiz" type="button" class="btn-lavender rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold">
+                Lihat Mystery Score 📊
+              </button>
+              <button id="btn-reset-quiz" type="button" class="rounded-xl border border-pumpkin/40 bg-pumpkin/15 px-4 py-2 text-xs sm:text-sm font-bold text-pumpkinBright hover:bg-pumpkin/25 transition">
+                Ulangi Kuis
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Sub-section Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <button data-quiz-tab="pg" type="button" class="quiz-tab-btn rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition">
+              Pilihan Ganda (10 Soal • 10 Poin/Soal)
+            </button>
+            <button data-quiz-tab="essay" type="button" class="quiz-tab-btn rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition">
+              Soal Essay (7 Soal • Rubrik &amp; Penilaian)
+            </button>
+            <button data-quiz-tab="bonus" type="button" class="quiz-tab-btn rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition">
+              Mystery Challenge (3 Soal Bonus)
+            </button>
+          </div>
+
+          <!-- PG Panel -->
+          <div id="quiz-panel-pg" class="quiz-panel space-y-5"></div>
+
+          <!-- Essay Panel -->
+          <div id="quiz-panel-essay" class="quiz-panel hidden space-y-6"></div>
+
+          <!-- Mystery Challenge Bonus Panel -->
+          <div id="quiz-panel-bonus" class="quiz-panel hidden space-y-6"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 8. MYSTERY SCORE (EVALUASI)                                         -->
+      <!-- =================================================================== -->
+      <section id="section-score" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-softLavender/20 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">7. Mystery Score</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Rapor Evaluasi &amp; Kategori Pencapaian 🏆
+              </h2>
+            </div>
+            <button id="btn-retry-from-score" type="button" class="btn-pumpkin rounded-xl px-5 py-2.5 text-sm font-bold">
+              Mengulang Latihan 🔄
+            </button>
+          </div>
+
+          <!-- Score Breakdown Cards -->
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+            <div class="spooky-subcard rounded-2xl p-4 text-center">
+              <div class="text-xs font-semibold text-softLavender">Skor Pilihan Ganda</div>
+              <div id="score-pg-display" class="font-display text-3xl font-bold text-pumpkinBright mt-1">0</div>
+              <div id="score-pg-detail" class="text-[11px] text-purple-200/75 mt-1">0/10 benar (10 poin/soal)</div>
+            </div>
+
+            <div class="spooky-subcard rounded-2xl p-4 text-center">
+              <div class="text-xs font-semibold text-softLavender">Skor Essay</div>
+              <div id="score-essay-display" class="font-display text-3xl font-bold text-softLavender mt-1">0</div>
+              <div id="score-essay-detail" class="text-[11px] text-purple-200/75 mt-1">Rata-rata 7 soal essay (0–100)</div>
+            </div>
+
+            <div class="spooky-subcard rounded-2xl p-4 text-center border border-pumpkin/40">
+              <div class="text-xs font-semibold text-pumpkinBright">Nilai Akhir</div>
+              <div id="score-final-display" class="font-display text-3xl font-bold text-white mt-1">0.0</div>
+              <div class="text-[11px] text-purple-200/75 mt-1">Rumus: (Nilai PG + Nilai Essay) / 2</div>
+            </div>
+
+            <div class="spooky-subcard rounded-2xl p-4 text-center">
+              <div class="text-xs font-semibold text-spookyMint">Persentase Pencapaian</div>
+              <div id="score-pct-display" class="font-display text-3xl font-bold text-spookyMint mt-1">0%</div>
+              <div id="score-bonus-note" class="text-[11px] text-purple-200/75 mt-1">Bonus terpisah: 0 poin</div>
+            </div>
+          </div>
+
+          <!-- Bonus Toggle & Category Banner -->
+          <div class="grid gap-6 lg:grid-cols-12 items-start">
+            <div class="lg:col-span-7 spooky-subcard rounded-2xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-softLavender">Kategori Hasil Belajar</span>
+                <span id="score-category-badge" class="rounded-full px-3.5 py-1 font-display text-sm font-bold"></span>
+              </div>
+
+              <h3 id="score-category-title" class="font-display text-2xl font-bold text-white"></h3>
+              <p id="score-feedback-text" class="text-sm leading-relaxed text-purple-100/90"></p>
+
+              <!-- Progress bar of Final Score -->
+              <div class="pt-2">
+                <div class="h-3 w-full overflow-hidden rounded-full bg-midnightPurple">
+                  <div id="score-progress-fill" class="h-full rounded-full bg-gradient-to-r from-softLavender via-pumpkinBright to-spookyMint transition-all duration-500" style="width: 0%;"></div>
+                </div>
+                <div class="mt-2 flex justify-between text-[11px] text-purple-200/70">
+                  <span>&lt;70: Keep Practicing</span>
+                  <span>70–79: Probability Explorer</span>
+                  <span>80–89: Probability Expert</span>
+                  <span>90–100: Master of Probability</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Teacher / Bonus Control Card -->
+            <div class="lg:col-span-5 spooky-subcard rounded-2xl p-5 space-y-3">
+              <h3 class="font-display text-base font-bold text-pumpkinBright">🎁 Pengaturan Mystery Challenge Bonus</h3>
+              <p class="text-xs text-purple-200/80 leading-relaxed">
+                Sesuai ketentuan, poin bonus <em>Mystery Challenge</em> dipisahkan dari nilai utama kecuali guru mengaktifkannya.
+              </p>
+
+              <label class="flex items-center justify-between gap-3 rounded-xl border border-softLavender/25 bg-voidBlack/60 p-3 cursor-pointer">
+                <span class="text-xs sm:text-sm font-semibold text-white">Aktifkan Bonus ke Nilai Utama</span>
+                <input id="toggle-bonus-in-final" type="checkbox" class="h-4 w-4 accent-pumpkin" />
+              </label>
+
+              <div class="rounded-xl bg-midnightPurple/80 p-3 text-xs space-y-1">
+                <div>Poin Bonus Terkumpul: <strong id="score-bonus-points" class="text-pumpkinBright">0</strong> / 60 poin</div>
+                <div id="score-adjusted-preview" class="text-purple-200/80">Nilai utama tetap: (PG + Essay) / 2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 9. REFLECTION ROOM (REFLEKSI)                                       -->
+      <!-- =================================================================== -->
+      <section id="section-reflection" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softLavender/20 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">8. Reflection Room</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Ruang Refleksi Belajar Peluang 🔮
+              </h2>
+              <p class="text-sm text-purple-200/75 mt-1">
+                Jawablah pertanyaan refleksi berikut dengan jujur untuk memetakan pemahaman dan rencana belajarmu.
+              </p>
+            </div>
+            <span id="reflection-saved-badge" class="rounded-full border border-spookyMint/40 bg-spookyMint/15 px-3 py-1 text-xs font-semibold text-spookyMint hidden">
+              ✓ Tersimpan di browser
+            </span>
+          </div>
+
+          <form id="reflection-form" class="space-y-5">
+            <div id="reflection-questions-container" class="space-y-4"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button id="btn-save-reflection" type="submit" class="btn-pumpkin rounded-2xl px-6 py-3 font-display text-sm sm:text-base font-bold">
+                Simpan Refleksi Saya 💾
+              </button>
+              <button id="btn-clear-reflection" type="button" class="btn-lavender rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold">
+                Bersihkan Isian
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 10. FORMULA BOOK (RANGKUMAN RUMUS)                                  -->
+      <!-- =================================================================== -->
+      <section id="section-formulas" class="page-section hidden animate-section space-y-6">
+        <div class="spooky-card rounded-3xl p-6 sm:p-8">
+          <div class="border-b border-softLavender/20 pb-4 mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-pumpkinBright">9. Formula Book</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+              Rangkuman Rumus &amp; Simbol Peluang 📖✨
+            </h2>
+            <p class="text-sm text-purple-200/75 mt-1">
+              Ringkasan cepat seluruh rumus penting dari materi A hingga K untuk mempermudah ulasan sebelum kuis atau ujian.
+            </p>
+          </div>
+
+          <div id="formula-book-grid" class="grid gap-4 md:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- Bottom Prev / Next Navigation Bar -->
+      <footer id="bottom-pager" class="flex items-center justify-between gap-3 pt-1 pb-6">
+        <button id="btn-prev-section" type="button" class="btn-lavender rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold flex items-center gap-2">
+          <span>←</span>
+          <span id="prev-section-label">Sebelumnya</span>
+        </button>
+
+        <button id="btn-next-section" type="button" class="btn-pumpkin rounded-2xl px-5 py-3 text-xs sm:text-sm font-bold flex items-center gap-2">
+          <span id="next-section-label">Selanjutnya</span>
+          <span>→</span>
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Badges / Achievements Modal -->
+  <div id="badges-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-voidBlack/80 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="badges-modal-title">
+    <div class="spooky-card w-full max-w-lg rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-softLavender/20 pb-3">
+        <h3 id="badges-modal-title" class="font-display text-xl font-bold text-white">🏅 Koleksi Badge Misteri</h3>
+        <button id="btn-close-badges" type="button" class="rounded-lg border border-softLavender/30 px-2.5 py-1 text-xs text-softLavender hover:text-white">
+          Tutup ✕
+        </button>
+      </div>
+      <div id="badges-list" class="grid gap-3 sm:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE APPLICATION DATA & INTERACTIVE ENGINE                        -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'halloween_probability_xi_v1';
+
+      // Ordered sections for prev/next & progress calculation
+      const SECTION_ORDER = [
+        { id: 'landing', label: 'Halaman Pembuka' },
+        { id: 'guide', label: 'Petunjuk Penggunaan' },
+        { id: 'objectives', label: 'Tujuan Pembelajaran' },
+        { id: 'material', label: 'Mystery Material' },
+        { id: 'examples', label: 'Example & Solution' },
+        { id: 'simulation', label: 'Magic Simulation' },
+        { id: 'quiz', label: 'Halloween Quiz' },
+        { id: 'score', label: 'Mystery Score' },
+        { id: 'reflection', label: 'Reflection Room' },
+        { id: 'formulas', label: 'Formula Book' }
+      ];
+
+      // ===================================================================
+      // 11 TOPICS OF PROBABILITY (A - K)
+      // ===================================================================
+      const TOPICS_AK = [
+        {
+          code: 'A',
+          title: 'Pengertian Peluang',
+          concept: 'Peluang (probabilitas) adalah ukuran kuantitatif seberapa besar kemungkinan suatu kejadian akan berlangsung dalam sebuah percobaan acak. Nilai peluang selalu berada pada rentang $0 \\le P(A) \\le 1$, di mana $0$ menunjukkan kejadian mustahil dan $1$ menunjukkan kejadian pasti.',
+          formula: '$$0 \\le P(A) \\le 1$$',
+          symbols: [
+            '$P(A)$: nilai peluang terjadinya kejadian $A$',
+            '$0$: peluang kejadian mustahil (tidak mungkin terjadi)',
+            '$1$: peluang kejadian pasti (selalu terjadi)'
+          ],
+          exampleTitle: 'Lampu Lampion Labu di Rumah Hantu',
+          exampleProblem: 'Sebuah lampu labu ajaib di beranda rumah hantu dirancang untuk menyala otomatis saat senja. Jika peluang lampu menyala adalah $0{,}85$, berapa nilai peluangnya dan bagaimana maknanya?',
+          steps: [
+            'Periksa nilai peluang yang diberikan: $P(A) = 0{,}85$.',
+            'Bandingkan dengan batas nilai peluang: $0 \\le 0{,}85 \\le 1$ (valid).',
+            'Karena $0{,}85$ mendekati $1$, lampu labu memiliki kemungkinan sangat besar untuk menyala.'
+          ],
+          conclusion: 'Nilai peluangnya adalah $0{,}85$, artinya kejadian lampu menyala sangat mungkin terjadi.',
+          svgType: 'lantern'
+        },
+        {
+          code: 'B',
+          title: 'Ruang Sampel, Titik Sampel, dan Kejadian',
+          concept: 'Percobaan acak adalah tindakan yang hasilnya tidak dapat dipastikan sebelum dilakukan. Himpunan semua hasil yang mungkin disebut ruang sampel ($S$). Setiap anggota dari ruang sampel disebut titik sampel. Adapun kejadian adalah himpunan bagian dari ruang sampel.',
+          formula: '$$S = \\{x_1, x_2, x_3, \\dots, x_n\\}, \\quad n(S) = n, \\quad A \\subseteq S$$',
+          symbols: [
+            '$S$: ruang sampel (himpunan semua hasil yang mungkin)',
+            '$n(S)$: banyaknya anggota ruang sampel',
+            '$x_i$: titik sampel ke-$i$',
+            '$A$: kejadian yang merupakan himpunan bagian dari $S$'
+          ],
+          exampleTitle: 'Melempar Satu Koin Halloween Bermotif Labu (L) dan Kelelawar (K)',
+          exampleProblem: 'Pada perayaan Halloween, sebuah koin khusus bermotif Labu ($L$) pada sisi depan dan Kelelawar ($K$) pada sisi belakang dilempar sekali. Tentukan ruang sampel, banyaknya titik sampel, dan kejadian muncul sisi Kelelawar.',
+          steps: [
+            'Identifikasi seluruh hasil yang mungkin muncul: sisi Labu ($L$) atau sisi Kelelawar ($K$).',
+            'Tuliskan ruang sampel: $S = \\{L, K\\}$.',
+            'Hitung banyaknya titik sampel: $n(S) = 2$.',
+            'Tentukan kejadian muncul sisi Kelelawar: $A = \\{K\\}$ dengan $n(A) = 1$.'
+          ],
+          conclusion: 'Ruang sampel $S = \\{L, K\\}$ dengan $n(S) = 2$, dan kejadian muncul sisi Kelelawar adalah $A = \\{K\\}$.',
+          svgType: 'sample'
+        },
+        {
+          code: 'C',
+          title: 'Peluang Suatu Kejadian',
+          concept: 'Jika setiap titik sampel dalam ruang sampel berhingga $S$ memiliki kesempatan yang sama untuk muncul, maka peluang kejadian $A$ adalah perbandingan antara banyaknya anggota kejadian $A$ dengan banyaknya anggota ruang sampel $S$.',
+          formula: '$$P(A) = \\frac{n(A)}{n(S)}$$',
+          symbols: [
+            '$P(A)$: peluang terjadinya kejadian $A$',
+            '$n(A)$: banyaknya titik sampel pada kejadian $A$',
+            '$n(S)$: banyaknya titik sampel pada ruang sampel $S$'
+          ],
+          exampleTitle: 'Mengambil Kartu Kostum Halloween Secara Acak',
+          exampleProblem: 'Di dalam kotak misteri terdapat $12$ kartu kostum yang terdiri atas $5$ kartu penyihir, $4$ kartu vampir lucu, dan $3$ kartu mummy kertas tisu. Jika diambil $1$ kartu secara acak, berapakah peluang terambil kartu vampir lucu?',
+          steps: [
+            'Tentukan banyaknya ruang sampel: $n(S) = 12$ kartu.',
+            'Tentukan banyaknya kejadian terambil kartu vampir lucu: $n(A) = 4$ kartu.',
+            'Hitung peluang menggunakan rumus: $P(A) = \\frac{n(A)}{n(S)} = \\frac{4}{12} = \\frac{1}{3}$.'
+          ],
+          conclusion: 'Peluang terambil kartu vampir lucu adalah $\\frac{1}{3}$.',
+          svgType: 'card'
+        },
+        {
+          code: 'D',
+          title: 'Frekuensi Harapan',
+          concept: 'Frekuensi harapan adalah banyaknya kejadian yang diharapkan dapat terjadi dari sejumlah $N$ kali percobaan. Rumusnya adalah hasil kali antara peluang kejadian $A$ dan banyaknya percobaan $N$.',
+          formula: '$$E(A) = P(A) \\times N$$',
+          symbols: [
+            '$E(A)$: frekuensi harapan kejadian $A$',
+            '$P(A)$: peluang terjadinya kejadian $A$',
+            '$N$: banyaknya percobaan yang dilakukan'
+          ],
+          exampleTitle: 'Melempar Dadu Misteri Sebanyak 60 Kali',
+          exampleProblem: 'Sebuah dadu bersisi enam dilempar sebanyak $60$ kali dalam permainan berburu permen. Berapakah frekuensi harapan muncul mata dadu bilangan prima?',
+          steps: [
+            'Ruang sampel pelemparan dadu: $S = \\{1, 2, 3, 4, 5, 6\\}$, sehingga $n(S) = 6$.',
+            'Kejadian mata dadu bilangan prima: $A = \\{2, 3, 5\\}$, sehingga $n(A) = 3$.',
+            'Hitung peluang kejadian $A$: $P(A) = \\frac{3}{6} = \\frac{1}{2}$.',
+            'Hitung frekuensi harapan untuk $N = 60$: $E(A) = \\frac{1}{2} \\times 60 = 30$.'
+          ],
+          conclusion: 'Frekuensi harapan muncul mata dadu bilangan prima adalah $30$ kali.',
+          svgType: 'dice'
+        },
+        {
+          code: 'E',
+          title: 'Peluang Komplemen',
+          concept: 'Komplemen dari kejadian $A$, ditulis $A^c$ atau $A\'$, adalah kejadian tidak terjadinya kejadian $A$ dalam ruang sampel $S$. Jumlah peluang suatu kejadian dan peluang komplemennya selalu sama dengan $1$.',
+          formula: '$$P(A^c) = 1 - P(A) \\iff P(A) + P(A^c) = 1$$',
+          symbols: [
+            '$A^c$: komplemen kejadian $A$ (bukan kejadian $A$)',
+            '$P(A^c)$: peluang komplemen kejadian $A$',
+            '$P(A)$: peluang terjadinya kejadian $A$'
+          ],
+          exampleTitle: 'Permen Rasa Apel Karamel di Kantong Trick-or-Treat',
+          exampleProblem: 'Peluang seorang anak mendapatkan permen rasa apel karamel dari kantong trick-or-treat adalah $\\frac{2}{5}$. Berapakah peluang anak tersebut tidak mendapatkan permen rasa apel karamel?',
+          steps: [
+            'Diketahui $P(A) = \\frac{2}{5}$.',
+            'Gunakan rumus peluang komplemen: $P(A^c) = 1 - P(A)$.',
+            'Substitusikan nilai: $P(A^c) = 1 - \\frac{2}{5} = \\frac{5}{5} - \\frac{2}{5} = \\frac{3}{5}$.'
+          ],
+          conclusion: 'Peluang tidak mendapatkan permen rasa apel karamel adalah $\\frac{3}{5}$.',
+          svgType: 'complement'
+        },
+        {
+          code: 'F',
+          title: 'Kejadian Saling Bebas',
+          concept: 'Dua kejadian $A$ dan $B$ disebut saling bebas (independen) apabila terjadinya kejadian $A$ tidak memengaruhi peluang terjadinya kejadian $B$, dan sebaliknya. Peluang keduanya terjadi bersamaan sama dengan hasil kali masing-masing peluangnya.',
+          formula: '$$P(A \\cap B) = P(A) \\times P(B)$$',
+          symbols: [
+            '$P(A \\cap B)$: peluang kejadian $A$ dan $B$ terjadi bersamaan',
+            '$P(A)$: peluang kejadian $A$',
+            '$P(B)$: peluang kejadian $B$ (tidak dipengaruhi oleh $A$)'
+          ],
+          exampleTitle: 'Lemparan Koin Labu dan Putaran Roda Kelelawar',
+          exampleProblem: 'Sebuah koin bermotif Labu ($L$) dan Kelelawar ($K$) dilempar sekali, lalu sebuah roda keberuntungan bernomor $1$ sampai $4$ diputar sekali. Berapakah peluang muncul sisi Labu pada koin dan angka $4$ pada roda?',
+          steps: [
+            'Kejadian muncul sisi Labu: $P(A) = \\frac{1}{2}$.',
+            'Kejadian muncul angka $4$ pada roda: $P(B) = \\frac{1}{4}$.',
+            'Karena pelemparan koin dan pemutaran roda saling bebas: $P(A \\cap B) = \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$.'
+          ],
+          conclusion: 'Peluang muncul sisi Labu dan angka $4$ adalah $\\frac{1}{8}$.',
+          svgType: 'independent'
+        },
+        {
+          code: 'G',
+          title: 'Kejadian Bersyarat',
+          concept: 'Kejadian bersyarat adalah peluang terjadinya kejadian $A$ dengan syarat kejadian $B$ sudah terjadi terlebih dahulu, dinotasikan $P(A \\mid B)$ (dengan $P(B) > 0$). Ruang sampel menyempit menjadi himpunan kejadian $B$.',
+          formula: '$$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{n(A \\cap B)}{n(B)}$$',
+          symbols: [
+            '$P(A \\mid B)$: peluang kejadian $A$ terjadi jika diketahui kejadian $B$ telah terjadi',
+            '$P(A \\cap B)$: peluang irisan kejadian $A$ dan $B$',
+            '$P(B)$: peluang kejadian syarat $B$ ($P(B) > 0$)'
+          ],
+          exampleTitle: 'Mengambil Permen Kedua Tanpa Pengembalian',
+          exampleProblem: 'Sebuah keranjang berisi $3$ permen cokelat dan $2$ permen stroberi (total $5$ permen). Diambil $2$ permen satu per satu tanpa pengembalian. Jika pengambilan pertama mendapatkan permen cokelat ($B$), berapakah peluang pengambilan kedua mendapatkan permen stroberi ($A$)?',
+          steps: [
+            'Awalnya ada $5$ permen ($3$ cokelat, $2$ stroberi).',
+            'Setelah terambil $1$ permen cokelat tanpa dikembalikan, tersisa $4$ permen ($2$ cokelat, $2$ stroberi).',
+            'Maka peluang terambil permen stroberi pada pengambilan kedua dengan syarat pertama cokelat adalah $P(A \\mid B) = \\frac{2}{4} = \\frac{1}{2}$.'
+          ],
+          conclusion: 'Peluang terambil permen stroberi pada pengambilan kedua adalah $\\frac{1}{2}$.',
+          svgType: 'conditional'
+        },
+        {
+          code: 'H',
+          title: 'Aturan Penjumlahan Peluang',
+          concept: 'Aturan penjumlahan digunakan untuk menghitung peluang terjadinya kejadian $A$ ATAU kejadian $B$, yaitu $P(A \\cup B)$. Jika kedua kejadian memiliki irisan, maka peluang irisannya harus dikurangkan agar tidak terhitung dua kali.',
+          formula: '$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$',
+          symbols: [
+            '$P(A \\cup B)$: peluang terjadinya kejadian $A$ atau kejadian $B$',
+            '$P(A)$: peluang kejadian $A$',
+            '$P(B)$: peluang kejadian $B$',
+            '$P(A \\cap B)$: peluang kejadian $A$ dan $B$ terjadi bersamaan'
+          ],
+          exampleTitle: 'Memilih Stiker Hantu Lucu atau Stiker Berwarna Oranye',
+          exampleProblem: 'Dari $20$ stiker Halloween, terdapat $9$ stiker bergambar hantu lucu ($A$), $8$ stiker berwarna oranye ($B$), dan $3$ stiker yang bergambar hantu lucu sekaligus berwarna oranye ($A \\cap B$). Berapakah peluang terambil stiker hantu lucu atau berwarna oranye?',
+          steps: [
+            'Hitung masing-masing peluang: $P(A) = \\frac{9}{20}$, $P(B) = \\frac{8}{20}$, dan $P(A \\cap B) = \\frac{3}{20}$.',
+            'Gunakan aturan penjumlahan: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.',
+            'Substitusikan nilai: $P(A \\cup B) = \\frac{9}{20} + \\frac{8}{20} - \\frac{3}{20} = \\frac{14}{20} = \\frac{7}{10}$.'
+          ],
+          conclusion: 'Peluang terambil stiker hantu lucu atau berwarna oranye adalah $\\frac{7}{10}$.',
+          svgType: 'union'
+        },
+        {
+          code: 'I',
+          title: 'Kejadian Saling Lepas',
+          concept: 'Dua kejadian $A$ dan $B$ disebut saling lepas (mutually exclusive) apabila keduanya tidak mungkin terjadi secara bersamaan dalam satu percobaan, sehingga $A \\cap B = \\emptyset$ dan $P(A \\cap B) = 0$.',
+          formula: '$$P(A \\cap B) = 0 \\implies P(A \\cup B) = P(A) + P(B)$$',
+          symbols: [
+            '$A \\cap B = \\emptyset$: tidak ada titik sampel persekutuan antara $A$ dan $B$',
+            '$P(A \\cup B)$: peluang terjadinya $A$ atau $B$ pada kejadian saling lepas'
+          ],
+          exampleTitle: 'Mata Dadu Genap atau Mata Dadu 1 pada Satu Lemparan',
+          exampleProblem: 'Sebuah dadu bersisi enam dilempar sekali. Misalkan $A$ adalah kejadian muncul mata dadu genap $\\{2, 4, 6\\}$ dan $B$ adalah kejadian muncul mata dadu $1$ $\\{1\\}$. Apakah $A$ dan $B$ saling lepas, dan berapakah $P(A \\cup B)$?',
+          steps: [
+            'Periksa irisan: $A = \\{2, 4, 6\\}$ dan $B = \\{1\\}$ tidak memiliki anggota yang sama, sehingga $P(A \\cap B) = 0$. Jadi $A$ dan $B$ saling lepas.',
+            'Hitung $P(A) = \\frac{3}{6}$ dan $P(B) = \\frac{1}{6}$.',
+            'Gunakan rumus: $P(A \\cup B) = \\frac{3}{6} + \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$.'
+          ],
+          conclusion: 'Kejadian $A$ dan $B$ saling lepas, dengan peluang $P(A \\cup B) = \\frac{2}{3}$.',
+          svgType: 'disjoint'
+        },
+        {
+          code: 'J',
+          title: 'Kejadian Tidak Saling Lepas',
+          concept: 'Dua kejadian $A$ dan $B$ disebut tidak saling lepas (non-mutually exclusive) apabila keduanya memiliki sedikitnya satu titik sampel yang sama sehingga dapat terjadi bersamaan ($P(A \\cap B) > 0$).',
+          formula: '$$P(A \\cap B) > 0 \\implies P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$',
+          symbols: [
+            '$P(A \\cap B) > 0$: terdapat irisan kejadian $A$ dan $B$',
+            '$P(A \\cup B)$: peluang gabungan dengan mengurangkan bagian irisan'
+          ],
+          exampleTitle: 'Kartu Angka Ganjil atau Kartu Berlabel Labu',
+          exampleProblem: 'Sebuah kotak berisi $10$ kartu bernomor $1$ sampai $10$. Kejadian $A$ adalah terambil kartu bernomor ganjil $\\{1, 3, 5, 7, 9\\}$ dan kejadian $B$ adalah terambil kartu kelipatan $3$ $\\{3, 6, 9\\}$. Hitunglah $P(A \\cup B)$.',
+          steps: [
+            'Tentukan irisan kedua kejadian: $A \\cap B = \\{3, 9\\}$, sehingga $n(A \\cap B) = 2$.',
+            'Hitung peluang: $P(A) = \\frac{5}{10}$, $P(B) = \\frac{3}{10}$, dan $P(A \\cap B) = \\frac{2}{10}$.',
+            'Karena $P(A \\cap B) > 0$ (tidak saling lepas): $P(A \\cup B) = \\frac{5}{10} + \\frac{3}{10} - \\frac{2}{10} = \\frac{6}{10} = \\frac{3}{5}$.'
+          ],
+          conclusion: 'Kejadian $A$ dan $B$ tidak saling lepas, dengan nilai $P(A \\cup B) = \\frac{3}{5}$.',
+          svgType: 'overlapping'
+        },
+        {
+          code: 'K',
+          title: 'Aturan Perkalian Peluang',
+          concept: 'Aturan perkalian digunakan untuk menentukan peluang terjadinya dua kejadian $A$ dan $B$ secara berurutan atau bersamaan. Jika kejadian saling bebas, digunakan $P(A) \\times P(B)$; jika kejadian bersyarat/bergantung, digunakan $P(A) \\times P(B \\mid A)$.',
+          formula: '$$P(A \\cap B) = P(A) \\times P(B \\mid A) \\quad \\text{(umum)}$$ $$P(A \\cap B) = P(A) \\times P(B) \\quad \\text{(saling bebas)}$$',
+          symbols: [
+            '$P(A \\cap B)$: peluang kejadian $A$ dan $B$ terjadi',
+            '$P(A)$: peluang kejadian pertama $A$',
+            '$P(B \\mid A)$: peluang kejadian kedua $B$ dengan syarat $A$ sudah terjadi'
+          ],
+          exampleTitle: 'Mengambil Dua Permen Jeruk Tanpa Pengembalian',
+          exampleProblem: 'Dalam toples Halloween terdapat $6$ permen jeruk dan $4$ permen mint (total $10$ permen). Diambil $2$ permen satu per satu tanpa pengembalian. Berapakah peluang keduanya permen jeruk?',
+          steps: [
+            'Peluang pengambilan pertama permen jeruk: $P(A) = \\frac{6}{10}$.',
+            'Karena tanpa pengembalian, tersisa $5$ permen jeruk dari $9$ permen total: $P(B \\mid A) = \\frac{5}{9}$.',
+            'Hitung menggunakan aturan perkalian: $P(A \\cap B) = \\frac{6}{10} \\times \\frac{5}{9} = \\frac{30}{90} = \\frac{1}{3}$.'
+          ],
+          conclusion: 'Peluang terambil dua permen jeruk tanpa pengembalian adalah $\\frac{1}{3}$.',
+          svgType: 'multiplication'
+        }
+      ];
+
+      // ===================================================================
+      // QUIZ DATA: 10 PG + 7 ESSAY + 3 MYSTERY CHALLENGE BONUS
+      // ===================================================================
+      const PG_QUESTIONS = [
+        {
+          id: 1,
+          topic: 'B. Ruang Sampel',
+          q: 'Sebuah koin Halloween bermotif Labu (L) dan Kelelawar (K) dilempar dua kali. Banyaknya anggota ruang sampel $n(S)$ adalah ...',
+          options: ['2', '3', '4', '6', '8'],
+          correct: 2,
+          explanation: 'Untuk pelemparan koin $2$ kali, $n(S) = 2^2 = 4$, yaitu $\\{(L,L), (L,K), (K,L), (K,K)\\}$.'
+        },
+        {
+          id: 2,
+          topic: 'C. Peluang Kejadian',
+          q: 'Dalam kantong terdapat $6$ permen oranye, $5$ permen ungu, dan $4$ permen hijau. Jika diambil $1$ permen secara acak, peluang terambil permen ungu adalah ...',
+          options: ['$\\frac{1}{5}$', '$\\frac{1}{4}$', '$\\frac{1}{3}$', '$\\frac{2}{5}$', '$\\frac{4}{15}$'],
+          correct: 2,
+          explanation: 'Total permen $n(S) = 6 + 5 + 4 = 15$ dan banyak permen ungu $n(U) = 5$, maka $P(U) = \\frac{5}{15} = \\frac{1}{3}$.'
+        },
+        {
+          id: 3,
+          topic: 'D. Frekuensi Harapan',
+          q: 'Sebuah dadu bersisi enam dilempar sebanyak $90$ kali. Frekuensi harapan muncul mata dadu lebih dari $4$ (yaitu $5$ atau $6$) adalah ...',
+          options: ['15 kali', '20 kali', '30 kali', '45 kali', '60 kali'],
+          correct: 2,
+          explanation: 'Kejadian mata dadu $> 4$ adalah $\\{5, 6\\}$, sehingga $P(A) = \\frac{2}{6} = \\frac{1}{3}$. Frekuensi harapan: $E(A) = \\frac{1}{3} \\times 90 = 30$ kali.'
+        },
+        {
+          id: 4,
+          topic: 'E. Peluang Komplemen',
+          q: 'Jika peluang hujan turun saat malam Halloween adalah $0{,}35$, maka peluang tidak turun hujan adalah ...',
+          options: ['0,15', '0,35', '0,50', '0,65', '0,75'],
+          correct: 3,
+          explanation: 'Gunakan rumus peluang komplemen: $P(A^c) = 1 - P(A) = 1 - 0{,}35 = 0{,}65$.'
+        },
+        {
+          id: 5,
+          topic: 'F. Kejadian Saling Bebas',
+          q: 'Sebuah koin ($P(\\text{Labu}) = \\frac{1}{2}$) dan sebuah dadu ($P(\\text{mata } 6) = \\frac{1}{6}$) dilempar bersamaan. Peluang muncul sisi Labu dan mata dadu $6$ adalah ...',
+          options: ['$\\frac{1}{12}$', '$\\frac{1}{8}$', '$\\frac{1}{6}$', '$\\frac{2}{3}$', '$\\frac{5}{6}$'],
+          correct: 0,
+          explanation: 'Karena saling bebas: $P(A \\cap B) = P(A) \\times P(B) = \\frac{1}{2} \\times \\frac{1}{6} = \\frac{1}{12}$.'
+        },
+        {
+          id: 6,
+          topic: 'G. Kejadian Bersyarat',
+          q: 'Kotak berisi $4$ bola oranye dan $2$ bola ungu. Diambil $1$ bola oranye tanpa dikembalikan. Peluang pengambilan kedua mendapat bola ungu adalah ...',
+          options: ['$\\frac{1}{6}$', '$\\frac{1}{5}$', '$\\frac{2}{5}$', '$\\frac{1}{2}$', '$\\frac{3}{5}$'],
+          correct: 2,
+          explanation: 'Setelah $1$ bola oranye terambil tanpa pengembalian, tersisa $5$ bola ($3$ oranye, $2$ ungu). Maka peluangnya $\\frac{2}{5}$.'
+        },
+        {
+          id: 7,
+          topic: 'I. Kejadian Saling Lepas',
+          q: 'Pada pelemparan satu dadu, kejadian $A$ muncul mata dadu genap $\\{2,4,6\\}$ dan kejadian $B$ muncul mata dadu ganjil $\\{1,3,5\\}$. Nilai $P(A \\cup B)$ adalah ...',
+          options: ['0', '$\\frac{1}{6}$', '$\\frac{1}{3}$', '$\\frac{1}{2}$', '1'],
+          correct: 4,
+          explanation: 'Kejadian $A$ dan $B$ saling lepas ($P(A \\cap B) = 0$), sehingga $P(A \\cup B) = \\frac{3}{6} + \\frac{3}{6} = 1$.'
+        },
+        {
+          id: 8,
+          topic: 'J. Kejadian Tidak Saling Lepas',
+          q: 'Dari $12$ kartu bernomor $1$ sampai $12$, $A$ kejadian kelipatan $2$ dan $B$ kejadian kelipatan $3$. Nilai $P(A \\cup B)$ adalah ...',
+          options: ['$\\frac{5}{12}$', '$\\frac{6}{12}$', '$\\frac{7}{12}$', '$\\frac{8}{12}$', '$\\frac{9}{12}$'],
+          correct: 3,
+          explanation: '$n(A) = 6$ ($\\{2,4,6,8,10,12\\}$), $n(B) = 4$ ($\\{3,6,9,12\\}$), dan $n(A \\cap B) = 2$ ($\\{6,12\\}$). Maka $P(A \\cup B) = \\frac{6+4-2}{12} = \\frac{8}{12} = \\frac{2}{3}$.'
+        },
+        {
+          id: 9,
+          topic: 'H. Aturan Penjumlahan',
+          q: 'Diketahui $P(A) = 0{,}45$, $P(B) = 0{,}30$, dan $P(A \\cap B) = 0{,}10$. Nilai $P(A \\cup B)$ adalah ...',
+          options: ['0,55', '0,65', '0,75', '0,85', '0,90'],
+          correct: 1,
+          explanation: '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0{,}45 + 0{,}30 - 0{,}10 = 0{,}65$.'
+        },
+        {
+          id: 10,
+          topic: 'K. Aturan Perkalian',
+          q: 'Sebuah kantong berisi $5$ permen merah dan $5$ permen hitam. Diambil $2$ permen satu per satu tanpa pengembalian. Peluang keduanya permen merah adalah ...',
+          options: ['$\\frac{1}{5}$', '$\\frac{2}{9}$', '$\\frac{1}{4}$', '$\\frac{5}{18}$', '$\\frac{1}{2}$'],
+          correct: 1,
+          explanation: '$P(\\text{Merah}_1) = \\frac{5}{10} = \\frac{1}{2}$ dan $P(\\text{Merah}_2 \\mid \\text{Merah}_1) = \\frac{4}{9}$. Jadi $\\frac{1}{2} \\times \\frac{4}{9} = \\frac{4}{18} = \\frac{2}{9}$.'
+        }
+      ];
+
+      const ESSAY_QUESTIONS = [
+        {
+          id: 'E1',
+          topic: 'D. Frekuensi Harapan',
+          q: 'Sebuah spinner Halloween dibagi menjadi $8$ bagian sama besar: $3$ bagian labu, $3$ bagian hantu, dan $2$ bagian kelelawar. Jika spinner diputar $120$ kali, tentukan frekuensi harapan mendapatkan bagian labu!',
+          modelSolution: 'Peluang bagian labu $P(L) = \\frac{3}{8}$. Frekuensi harapan untuk $N = 120$ putaran adalah $E(L) = \\frac{3}{8} \\times 120 = 45$ kali.',
+          rubric: 'Konsep (25%): Mengidentifikasi peluang bagian dari total bagian. Rumus (25%): Menuliskan E(A) = P(A) × N. Langkah (25%): Menghitung P(L) = 3/8 lalu mengalikan dengan 120. Hasil (25%): Menjawab 45 kali secara tepat.'
+        },
+        {
+          id: 'E2',
+          topic: 'E. Peluang Komplemen',
+          q: 'Peluang seorang peserta kuis memenangkan kostum terbaik adalah $\\frac{3}{14}$. Hitunglah peluang peserta tersebut tidak memenangkan kostum terbaik!',
+          modelSolution: 'Misalkan $A$ adalah kejadian menang kostum terbaik, maka $P(A) = \\frac{3}{14}$. Peluang komplemennya adalah $P(A^c) = 1 - \\frac{3}{14} = \\frac{11}{14}$.',
+          rubric: 'Konsep (25%): Memahami komplemen sebagai kejadian kebalikan. Rumus (25%): P(A^c) = 1 - P(A). Langkah (25%): 1 - 3/14 = 14/14 - 3/14. Hasil (25%): 11/14.'
+        },
+        {
+          id: 'E3',
+          topic: 'F. Kejadian Saling Bebas',
+          q: 'Rina melempar koin labu ($P(\\text{Labu}) = \\frac{1}{2}$) dan Budi melempar dadu ($P(\\text{ganjil}) = \\frac{3}{6} = \\frac{1}{2}$). Jelaskan mengapa kedua kejadian saling bebas dan hitung peluang muncul sisi Labu sekaligus mata dadu ganjil!',
+          modelSolution: 'Kedua kejadian saling bebas karena hasil lemparan koin Rina tidak memengaruhi hasil lemparan dadu Budi. Peluangnya adalah $P(A \\cap B) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$.',
+          rubric: 'Konsep (25%): Menjelaskan independensi antarpercobaan. Rumus (25%): P(A ∩ B) = P(A) × P(B). Langkah (25%): 1/2 × 1/2. Hasil (25%): 1/4.'
+        },
+        {
+          id: 'E4',
+          topic: 'G. Kejadian Bersyarat',
+          q: 'Dalam keranjang terdapat $4$ apel merah dan $6$ apel hijau. Diambil $2$ apel berurutan tanpa pengembalian. Jika pengambilan pertama terambil apel hijau, tentukan peluang pengambilan kedua terambil apel merah!',
+          modelSolution: 'Setelah $1$ apel hijau diambil tanpa pengembalian, tersisa $9$ apel ($4$ apel merah dan $5$ apel hijau). Maka peluang terambil apel merah pada pengambilan kedua adalah $\\frac{4}{9}$.',
+          rubric: 'Konsep (25%): Memahami perubahan ruang sampel tanpa pengembalian. Rumus (25%): P(A | B) = n(A ∩ B) / n(B). Langkah (25%): Sisa apel = 9, apel merah = 4. Hasil (25%): 4/9.'
+        },
+        {
+          id: 'E5',
+          topic: 'I. Kejadian Saling Lepas',
+          q: 'Pada pelemparan satu dadu bersisi enam, tentukan peluang muncul mata dadu kurang dari $2$ atau lebih dari $5$. Jelaskan apakah kejadian tersebut saling lepas!',
+          modelSolution: 'Kejadian kurang dari $2$ adalah $\\{1\\}$ dengan peluang $\\frac{1}{6}$. Kejadian lebih dari $5$ adalah $\\{6\\}$ dengan peluang $\\frac{1}{6}$. Karena tidak ada irisan ($\\{1\\} \\cap \\{6\\} = \\emptyset$), keduanya saling lepas sehingga $P(A \\cup B) = \\frac{1}{6} + \\frac{1}{6} = \\frac{2}{6} = \\frac{1}{3}$.',
+          rubric: 'Konsep (25%): Membuktikan tidak ada irisan (saling lepas). Rumus (25%): P(A ∪ B) = P(A) + P(B). Langkah (25%): 1/6 + 1/6. Hasil (25%): 1/3.'
+        },
+        {
+          id: 'E6',
+          topic: 'J. Kejadian Tidak Saling Lepas',
+          q: 'Dari $10$ siswa kelas XI, $6$ siswa suka kuis teka-teki ($A$), $5$ siswa suka simulasi ($B$), dan $3$ siswa menyukai keduanya ($A \\cap B$). Hitunglah peluang seorang siswa yang dipilih acak menyukai kuis teka-teki atau simulasi!',
+          modelSolution: 'Kejadian tidak saling lepas karena ada $3$ siswa yang menyukai keduanya. $P(A) = \\frac{6}{10}$, $P(B) = \\frac{5}{10}$, dan $P(A \\cap B) = \\frac{3}{10}$. Maka $P(A \\cup B) = \\frac{6}{10} + \\frac{5}{10} - \\frac{3}{10} = \\frac{8}{10} = \\frac{4}{5}$.',
+          rubric: 'Konsep (25%): Mengenali adanya irisan kejadian. Rumus (25%): P(A ∪ B) = P(A) + P(B) - P(A ∩ B). Langkah (25%): (6 + 5 - 3)/10. Hasil (25%): 4/5.'
+        },
+        {
+          id: 'E7',
+          topic: 'K. Aturan Perkalian',
+          q: 'Sebuah kotak berisi $5$ permen cokelat dan $3$ permen stroberi. Diambil $2$ permen satu per satu tanpa pengembalian. Hitunglah peluang terambil permen cokelat pada pengambilan pertama dan permen stroberi pada pengambilan kedua!',
+          modelSolution: 'Peluang pertama cokelat adalah $P(C_1) = \\frac{5}{8}$. Setelah terambil $1$ cokelat, tersisa $7$ permen ($3$ stroberi), sehingga $P(S_2 \\mid C_1) = \\frac{3}{7}$. Maka $P(C_1 \\cap S_2) = \\frac{5}{8} \\times \\frac{3}{7} = \\frac{15}{56}$.',
+          rubric: 'Konsep (25%): Menerapkan aturan perkalian bersyarat. Rumus (25%): P(A ∩ B) = P(A) × P(B | A). Langkah (25%): 5/8 × 3/7. Hasil (25%): 15/56.'
+        }
+      ];
+
+      const BONUS_CHALLENGES = [
+        {
+          id: 'B1',
+          points: 20,
+          title: 'Mystery Challenge #1: Kunci Ruang Bawah Tanah',
+          q: 'Terdapat $3$ kunci berwarna (Emas, Perak, Perunggu). Hanya $1$ kunci yang membuka pintu labu. Jika kamu mencoba secara acak tanpa mengulang kunci yang gagal, berapa peluang pintu terbuka pada percobaan ke-2?',
+          hint: 'Percobaan ke-2 hanya terjadi jika percobaan ke-1 gagal ($2/3$), lalu berhasil dari $2$ kunci tersisa ($1/2$).',
+          solution: 'Peluang gagal di percobaan ke-1 adalah $\\frac{2}{3}$, lalu peluang sukses di percobaan ke-2 adalah $\\frac{1}{2}$. Hasilnya: $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3}$.'
+        },
+        {
+          id: 'B2',
+          points: 20,
+          title: 'Mystery Challenge #2: Ramuan Penyihir',
+          q: 'Sebuah ramuan memiliki peluang berhasil $0{,}6$ pada tiap tahap. Jika dibuat $2$ tahap terpisah yang saling bebas, berapakah peluang minimal satu tahap berhasil ($P(\\text{minimal } 1 \\text{ berhasil})$)?',
+          hint: 'Gunakan komplemen: $1 - P(\\text{keduanya gagal})$.',
+          solution: 'Peluang gagal tiap tahap adalah $1 - 0{,}6 = 0{,}4$. Peluang keduanya gagal adalah $0{,}4 \\times 0{,}4 = 0{,}16$. Maka $P(\\text{minimal } 1 \\text{ berhasil}) = 1 - 0{,}16 = 0{,}84$.'
+        },
+        {
+          id: 'B3',
+          points: 20,
+          title: 'Mystery Challenge #3: Teka-Teki Diagram Venn Hantu',
+          q: 'Dalam suatu kelompok, $P(A) = 0{,}5$, $P(B) = 0{,}4$, dan $P(A \\cup B) = 0{,}7$. Berapakah nilai peluang irisan $P(A \\cap B)$?',
+          hint: 'Susun ulang rumus $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.',
+          solution: '$P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2$.'
+        }
+      ];
+
+      const REFLECTION_ITEMS = [
+        {
+          id: 'q1',
+          type: 'choice',
+          label: '1. Apakah murid memahami konsep peluang?',
+          choices: ['Sangat Memahami', 'Cukup Memahami', 'Masih Perlu Latihan']
+        },
+        {
+          id: 'q2',
+          type: 'choice',
+          label: '2. Apakah murid dapat menentukan kejadian saling bebas?',
+          choices: ['Sudah Bisa', 'Mulai Bisa', 'Belum Sepenuhnya']
+        },
+        {
+          id: 'q3',
+          type: 'choice',
+          label: '3. Apakah murid dapat menentukan kejadian bersyarat?',
+          choices: ['Sudah Bisa', 'Mulai Bisa', 'Belum Sepenuhnya']
+        },
+        {
+          id: 'q4',
+          type: 'choice',
+          label: '4. Apakah murid memahami aturan penjumlahan?',
+          choices: ['Sudah Memahami', 'Cukup Memahami', 'Perlu Diulang']
+        },
+        {
+          id: 'q5',
+          type: 'choice',
+          label: '5. Apakah murid memahami aturan perkalian?',
+          choices: ['Sudah Memahami', 'Cukup Memahami', 'Perlu Diulang']
+        },
+        {
+          id: 'q6',
+          type: 'choice',
+          label: '6. Apakah murid dapat membedakan kejadian saling lepas dan tidak saling lepas?',
+          choices: ['Sangat Bisa Membedakan', 'Kadang Tertukar', 'Masih Bingung']
+        },
+        {
+          id: 'q7',
+          type: 'open',
+          label: '7. Bagian materi apa yang paling sulit?',
+          placeholder: 'Contoh: Kejadian bersyarat saat pengambilan tanpa pengembalian...'
+        },
+        {
+          id: 'q8',
+          type: 'open',
+          label: '8. Bagaimana pengalaman belajar menggunakan tema Halloween?',
+          placeholder: 'Ceritakan kesanmu menggunakan simulasi dan tema Halloween...'
+        },
+        {
+          id: 'q9',
+          type: 'open',
+          label: '9. Apa rencana murid untuk meningkatkan pemahamannya?',
+          placeholder: 'Contoh: Mengulang simulasi Candy Basket dan mengerjakan soal latihan setiap sore...'
+        }
+      ];
+
+      const BADGES_DEF = [
+        { id: 'explorer', name: 'Spooky Explorer', desc: 'Mengunjungi minimal 5 bagian pembelajaran', icon: '🧭' },
+        { id: 'bookworm', name: 'Grimoire Scholar', desc: 'Membaca seluruh materi A sampai K', icon: '📚' },
+        { id: 'alchemist', name: 'Simulation Alchemist', desc: 'Mencoba minimal 3 simulasi interaktif', icon: '🧪' },
+        { id: 'quizmaster', name: 'Pumpkin Quizzer', desc: 'Menjawab seluruh 10 soal pilihan ganda', icon: '🎃' },
+        { id: 'challenger', name: 'Mystery Hunter', desc: 'Menjawab soal bonus Mystery Challenge', icon: '🕵️' },
+        { id: 'reflector', name: 'Mindful Ghost', desc: 'Menyimpan catatan di Reflection Room', icon: '🔮' }
+      ];
+
+      // ===================================================================
+      // STATE MANAGEMENT WITH LOCALSTORAGE
+      // ===================================================================
+      function defaultState() {
+        return {
+          activeSection: 'landing',
+          visitedSections: ['landing'],
+          readTopics: [],
+          activeTopicCode: 'A',
+          activeSimTab: 'dice',
+          activeQuizTab: 'pg',
+          soundEnabled: true,
+          reducedMotion: false,
+          // Simulations
+          diceRolls: [],
+          coinFlips: [],
+          basket: {
+            red: 4,
+            purple: 3,
+            white: 3,
+            mode: 'with',
+            remRed: 4,
+            remPurple: 3,
+            remWhite: 3,
+            firstDraw: null,
+            secondDraw: null,
+            pFirst: null,
+            pSecond: null
+          },
+          venn: {
+            disjoint: false,
+            pa: 0.40,
+            pb: 0.35,
+            pab: 0.15
+          },
+          treePath: 'LL',
+          // Quiz
+          pgAnswers: {}, // index -> optionIndex
+          essayAnswers: {}, // E1..E7 -> string
+          essayRevealed: {}, // E1..E7 -> boolean
+          essayScores: { E1: 80, E2: 80, E3: 80, E4: 80, E5: 80, E6: 80, E7: 80 },
+          bonusAnswers: {}, // B1..B3 -> string
+          bonusRevealed: {}, // B1..B3 -> boolean
+          bonusEarned: {}, // B1..B3 -> boolean
+          includeBonusInFinal: false,
+          // Reflection
+          reflection: {
+            choices: {},
+            open: {},
+            savedAt: null
+          },
+          usedSimTabs: ['dice']
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState(),
+            ...parsed,
+            basket: { ...defaultState().basket, ...(parsed.basket || {}) },
+            venn: { ...defaultState().venn, ...(parsed.venn || {}) },
+            essayScores: { ...defaultState().essayScores, ...(parsed.essayScores || {}) },
+            reflection: {
+              ...defaultState().reflection,
+              ...(parsed.reflection || {}),
+              choices: { ...((parsed.reflection && parsed.reflection.choices) || {}) },
+              open: { ...((parsed.reflection && parsed.reflection.open) || {}) }
+            }
+          };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota errors safely
+        }
+      }
+
+      // ===================================================================
+      // OPTIONAL WEB AUDIO API SOUND EFFECTS (NO EXTERNAL AUDIO FILES)
+      // ===================================================================
+      let audioCtx = null;
+
+      function playTone(freq = 520, duration = 0.12, type = 'sine', gainVal = 0.06) {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function playSuccessSound() {
+        playTone(587.33, 0.11, 'triangle', 0.07);
+        setTimeout(() => playTone(880, 0.18, 'triangle', 0.07), 95);
+      }
+
+      function playWrongSound() {
+        playTone(233.08, 0.18, 'sawtooth', 0.045);
+      }
+
+      // ===================================================================
+      // TOAST HELPER (NO alert() OR confirm())
+      // ===================================================================
+      function showToast(message, accent = 'pumpkin') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const borderClass = accent === 'mint' ? 'border-spookyMint/50 text-spookyMint'
+          : accent === 'lavender' ? 'border-softLavender/50 text-lavenderGlow'
+          : 'border-pumpkin/50 text-pumpkinBright';
+        el.className = `rounded-2xl border bg-midnightPurple/95 px-4 py-3 text-xs sm:text-sm font-semibold shadow-card backdrop-blur-md transition-all duration-300 ${borderClass}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 280);
+        }, 2600);
+      }
+
+      // ===================================================================
+      // MATHJAX REFRESH HELPER
+      // ===================================================================
+      function typesetMath() {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          window.MathJax.typesetPromise().catch(() => {});
+        }
+      }
+
+      // ===================================================================
+      // AMBIENT HALLOWEEN STARS, BATS & PARTICLES
+      // ===================================================================
+      function initAmbientDecor() {
+        const layer = document.getElementById('ambient-layer');
+        layer.innerHTML = '';
+
+        // 26 twinkling stars
+        for (let i = 0; i < 26; i++) {
+          const star = document.createElement('div');
+          star.className = 'ambient-star';
+          const size = (i % 3 === 0) ? 4 : 2.5;
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.left = `${(i * 37) % 100}%`;
+          star.style.top = `${(i * 23) % 85}%`;
+          star.style.setProperty('--dur', `${2.8 + (i % 5) * 0.7}s`);
+          star.style.setProperty('--delay', `${(i % 6) * 0.45}s`);
+          layer.appendChild(star);
+        }
+
+        // 3 small drifting cartoon bats
+        for (let b = 0; b < 3; b++) {
+          const bat = document.createElement('div');
+          bat.className = 'ambient-bat';
+          bat.style.top = `${10 + b * 19}%`;
+          bat.style.setProperty('--dur', `${19 + b * 5}s`);
+          bat.style.setProperty('--delay', `${b * -6}s`);
+          bat.innerHTML = `
+            <svg width="34" height="20" viewBox="0 0 44 24" fill="none">
+              <path d="M22 10 C13 1, 3 4, 1 13 C7 12, 11 15, 14 19 C17 16, 20 15, 22 16 Z" fill="#c99cff" opacity="0.65"/>
+              <path d="M22 10 C31 1, 41 4, 43 13 C37 12, 33 15, 30 19 C27 16, 24 15, 22 16 Z" fill="#c99cff" opacity="0.65"/>
+              <circle cx="22" cy="13" r="4" fill="#ff7b1c" opacity="0.8"/>
+            </svg>
+          `;
+          layer.appendChild(bat);
+        }
+
+        // 12 gentle floating particles
+        for (let p = 0; p < 12; p++) {
+          const pt = document.createElement('div');
+          pt.className = 'ambient-particle';
+          const sz = 5 + (p % 3) * 2;
+          pt.style.width = `${sz}px`;
+          pt.style.height = `${sz}px`;
+          pt.style.left = `${(p * 43 + 7) % 96}%`;
+          pt.style.bottom = `${(p * 11) % 35}%`;
+          pt.style.background = p % 2 === 0 ? 'rgba(255, 123, 28, 0.45)' : 'rgba(201, 156, 255, 0.45)';
+          pt.style.setProperty('--dur', `${6.5 + (p % 4) * 1.5}s`);
+          pt.style.setProperty('--delay', `${(p % 5) * 0.8}s`);
+          layer.appendChild(pt);
+        }
+      }
+
+      // ===================================================================
+      // NAVIGATION, PROGRESS & BADGES
+      // ===================================================================
+      function navigateTo(sectionId) {
+        const exists = SECTION_ORDER.some((s) => s.id === sectionId);
+        const target = exists ? sectionId : 'landing';
+        state.activeSection = target;
+
+        if (!state.visitedSections.includes(target)) {
+          state.visitedSections.push(target);
+        }
+
+        if (target === 'material' && !state.readTopics.includes(state.activeTopicCode)) {
+          state.readTopics.push(state.activeTopicCode);
+        }
+
+        saveState();
+        renderAllNavigationAndProgress();
+
+        document.querySelectorAll('.page-section').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== `section-${target}`);
+        });
+
+        // Close mobile drawer if open
+        closeMobileSidebar();
+
+        // Re-render section-specific live data if needed
+        if (target === 'score') renderScoreSection();
+        if (target === 'material') renderMaterialSection();
+        if (target === 'examples') renderExamplesSection();
+        if (target === 'simulation') renderSimulationSection();
+        if (target === 'quiz') renderQuizSection();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        playTone(460, 0.08, 'sine', 0.04);
+        typesetMath();
+      }
+
+      function computeProgressPercentage() {
+        // Weighted progress: visited sections (45%), read topics A-K (30%), quiz/reflection (25%)
+        const sectionRatio = Math.min(1, state.visitedSections.length / SECTION_ORDER.length);
+        const topicRatio = Math.min(1, state.readTopics.length / TOPICS_AK.length);
+        const pgAnsweredCount = Object.keys(state.pgAnswers).length;
+        const essayDoneCount = Object.keys(state.essayRevealed).filter((k) => state.essayRevealed[k]).length;
+        const reflectionDone = state.reflection.savedAt ? 1 : 0;
+        const practiceRatio = Math.min(1, (pgAnsweredCount / 10) * 0.5 + (essayDoneCount / 7) * 0.3 + reflectionDone * 0.2);
+
+        return Math.round((sectionRatio * 0.45 + topicRatio * 0.30 + practiceRatio * 0.25) * 100);
+      }
+
+      function getUnlockedBadges() {
+        const unlocked = new Set();
+        if (state.visitedSections.length >= 5) unlocked.add('explorer');
+        if (state.readTopics.length >= TOPICS_AK.length) unlocked.add('bookworm');
+        if (state.usedSimTabs.length >= 3) unlocked.add('alchemist');
+        if (Object.keys(state.pgAnswers).length >= PG_QUESTIONS.length) unlocked.add('quizmaster');
+        if (Object.keys(state.bonusRevealed).length >= 1) unlocked.add('challenger');
+        if (state.reflection.savedAt) unlocked.add('reflector');
+        return unlocked;
+      }
+
+      function renderAllNavigationAndProgress() {
+        const pct = computeProgressPercentage();
+        document.getElementById('top-progress-bar').style.width = `${pct}%`;
+        document.getElementById('header-progress-text').textContent = `${pct}%`;
+        document.getElementById('sidebar-progress-pct').textContent = `${pct}%`;
+        document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+        document.getElementById('sidebar-visited-count').textContent = `${state.visitedSections.length}/${SECTION_ORDER.length} bagian dikunjungi`;
+
+        const badges = getUnlockedBadges();
+        document.getElementById('header-badge-count').textContent = `${badges.size}/${BADGES_DEF.length}`;
+
+        // Active sidebar highlight
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          const isCurrent = btn.dataset.nav === state.activeSection;
+          btn.className = isCurrent
+            ? 'nav-item w-full flex items-center justify-between gap-2.5 rounded-xl bg-gradient-to-r from-pumpkin/25 to-softLavender/20 border border-pumpkin/50 px-3 py-2.5 text-left text-sm font-bold text-white transition'
+            : 'nav-item w-full flex items-center justify-between gap-2.5 rounded-xl border border-transparent px-3 py-2.5 text-left text-sm font-medium text-purple-200/80 hover:bg-white/5 hover:text-white transition';
+        });
+
+        // Prev / Next pager buttons
+        const idx = SECTION_ORDER.findIndex((s) => s.id === state.activeSection);
+        const prevBtn = document.getElementById('btn-prev-section');
+        const nextBtn = document.getElementById('btn-next-section');
+
+        if (idx <= 0) {
+          prevBtn.disabled = true;
+          prevBtn.classList.add('opacity-40', 'pointer-events-none');
+          document.getElementById('prev-section-label').textContent = 'Awal';
+        } else {
+          prevBtn.disabled = false;
+          prevBtn.classList.remove('opacity-40', 'pointer-events-none');
+          document.getElementById('prev-section-label').textContent = SECTION_ORDER[idx - 1].label;
+        }
+
+        if (idx >= SECTION_ORDER.length - 1) {
+          nextBtn.disabled = true;
+          nextBtn.classList.add('opacity-40', 'pointer-events-none');
+          document.getElementById('next-section-label').textContent = 'Selesai';
+        } else {
+          nextBtn.disabled = false;
+          nextBtn.classList.remove('opacity-40', 'pointer-events-none');
+          document.getElementById('next-section-label').textContent = SECTION_ORDER[idx + 1].label;
+        }
+
+        // Sound & Motion button labels
+        document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-label').textContent = state.soundEnabled ? 'Suara' : 'Bisukan';
+        document.getElementById('motion-label').textContent = state.reducedMotion ? 'Tenang' : 'Animasi';
+        document.body.classList.toggle('reduced-motion', state.reducedMotion);
+      }
+
+      function openMobileSidebar() {
+        document.getElementById('sidebar-nav').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      }
+
+      function closeMobileSidebar() {
+        document.getElementById('sidebar-nav').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      }
+
+      function renderBadgesModal() {
+        const unlocked = getUnlockedBadges();
+        const container = document.getElementById('badges-list');
+        container.innerHTML = BADGES_DEF.map((b) => {
+          const has = unlocked.has(b.id);
+          return `
+            <div class="rounded-2xl border p-3.5 ${has ? 'border-pumpkin/50 bg-pumpkin/15' : 'border-softLavender/15 bg-voidBlack/50 opacity-60'}">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${b.icon}</span>
+                <div>
+                  <div class="font-display text-sm font-bold text-white">${b.name}</div>
+                  <div class="text-[11px] font-semibold ${has ? 'text-spookyMint' : 'text-softLavender/70'}">
+                    ${has ? '✓ Terbuka' : '🔒 Terkunci'}
+                  </div>
+                </div>
+              </div>
+              <p class="mt-2 text-xs text-purple-200/80">${b.desc}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ===================================================================
+      // TOPIC SVG ILLUSTRATION GENERATOR (A - K)
+      // ===================================================================
+      function getTopicIllustrationSVG(type) {
+        const illustrations = {
+          lantern: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <circle cx="110" cy="68" r="46" fill="rgba(255,123,28,0.18)"/>
+            <ellipse cx="110" cy="70" rx="34" ry="28" fill="#ff7b1c"/>
+            <path d="M104 42 Q110 26 118 32" stroke="#6ee7b7" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="97" cy="66" r="4" fill="#1c0d36"/>
+            <circle cx="123" cy="66" r="4" fill="#1c0d36"/>
+            <path d="M98 78 Q110 86 122 78" stroke="#1c0d36" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>`,
+          sample: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <rect x="20" y="18" width="180" height="94" rx="14" fill="#140929" stroke="#c99cff" stroke-width="2"/>
+            <text x="34" y="38" fill="#c99cff" font-size="12" font-weight="bold">S = {L, K}</text>
+            <circle cx="78" cy="74" r="22" fill="#ff7b1c" opacity="0.88"/>
+            <text x="78" y="79" text-anchor="middle" fill="#12061e" font-size="14" font-weight="bold">🎃 L</text>
+            <circle cx="144" cy="74" r="22" fill="#c99cff" opacity="0.88"/>
+            <text x="144" y="79" text-anchor="middle" fill="#12061e" font-size="14" font-weight="bold">🦇 K</text>
+          </svg>`,
+          card: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <rect x="48" y="22" width="54" height="82" rx="10" transform="rotate(-8 75 63)" fill="#2d1559" stroke="#c99cff" stroke-width="2"/>
+            <rect x="114" y="22" width="54" height="82" rx="10" transform="rotate(8 141 63)" fill="#3b1969" stroke="#ff7b1c" stroke-width="2"/>
+            <text x="141" y="68" text-anchor="middle" fill="#ff9a44" font-size="22" transform="rotate(8 141 63)">🧛</text>
+          </svg>`,
+          dice: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <rect x="74" y="28" width="72" height="72" rx="16" fill="#25104a" stroke="#ff7b1c" stroke-width="2.5"/>
+            <circle cx="94" cy="48" r="5" fill="#ff9a44"/>
+            <circle cx="110" cy="64" r="5" fill="#ff9a44"/>
+            <circle cx="126" cy="80" r="5" fill="#ff9a44"/>
+          </svg>`,
+          complement: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <circle cx="110" cy="65" r="42" fill="none" stroke="#c99cff" stroke-width="3" stroke-dasharray="6 4"/>
+            <path d="M110 23 A42 42 0 1 1 68 65 L110 65 Z" fill="#ff7b1c" opacity="0.65"/>
+            <text x="110" y="118" text-anchor="middle" fill="#e2c9ff" font-size="11">A + Aᶜ = S (100%)</text>
+          </svg>`,
+          independent: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <circle cx="68" cy="65" r="28" fill="#ff7b1c" opacity="0.85"/>
+            <text x="68" y="70" text-anchor="middle" fill="#12061e" font-size="12" font-weight="bold">Koin</text>
+            <text x="110" y="70" text-anchor="middle" fill="#c99cff" font-size="18" font-weight="bold">×</text>
+            <circle cx="152" cy="65" r="28" fill="#c99cff" opacity="0.85"/>
+            <text x="152" y="70" text-anchor="middle" fill="#12061e" font-size="12" font-weight="bold">Roda</text>
+          </svg>`,
+          conditional: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <rect x="30" y="25" width="160" height="80" rx="14" fill="#170a30" stroke="#c99cff" stroke-width="1.8"/>
+            <rect x="82" y="37" width="96" height="56" rx="10" fill="#ff7b1c" opacity="0.28" stroke="#ff7b1c" stroke-width="2"/>
+            <text x="130" y="69" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">P(A | B)</text>
+          </svg>`,
+          union: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <circle cx="88" cy="65" r="34" fill="rgba(255,123,28,0.45)" stroke="#ff7b1c" stroke-width="2"/>
+            <circle cx="132" cy="65" r="34" fill="rgba(201,156,255,0.45)" stroke="#c99cff" stroke-width="2"/>
+            <text x="110" y="118" text-anchor="middle" fill="#ff9a44" font-size="12" font-weight="bold">A ∪ B</text>
+          </svg>`,
+          disjoint: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <circle cx="64" cy="65" r="32" fill="rgba(255,123,28,0.4)" stroke="#ff7b1c" stroke-width="2"/>
+            <circle cx="156" cy="65" r="32" fill="rgba(201,156,255,0.4)" stroke="#c99cff" stroke-width="2"/>
+            <text x="110" y="69" text-anchor="middle" fill="#5ef2c6" font-size="11" font-weight="bold">A∩B = ∅</text>
+          </svg>`,
+          overlapping: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <circle cx="88" cy="65" r="35" fill="rgba(255,123,28,0.38)" stroke="#ff7b1c" stroke-width="2"/>
+            <circle cx="132" cy="65" r="35" fill="rgba(201,156,255,0.38)" stroke="#c99cff" stroke-width="2"/>
+            <ellipse cx="110" cy="65" rx="12" ry="26" fill="#ff6b9d" opacity="0.75"/>
+            <text x="110" y="118" text-anchor="middle" fill="#ff6b9d" font-size="11" font-weight="bold">Irisan &gt; 0</text>
+          </svg>`,
+          multiplication: `<svg viewBox="0 0 220 130" class="w-full max-w-[230px] h-auto mx-auto">
+            <circle cx="42" cy="65" r="14" fill="#ff7b1c"/>
+            <line x1="56" y1="60" x2="128" y2="38" stroke="#c99cff" stroke-width="2"/>
+            <line x1="56" y1="70" x2="128" y2="92" stroke="#c99cff" stroke-width="2"/>
+            <rect x="130" y="24" width="66" height="26" rx="8" fill="#25104a" stroke="#ff7b1c"/>
+            <rect x="130" y="78" width="66" height="26" rx="8" fill="#25104a" stroke="#c99cff"/>
+          </svg>`
+        };
+        return illustrations[type] || illustrations.lantern;
+      }
+
+      // ===================================================================
+      // RENDER MYSTERY MATERIAL (TOPICS A - K)
+      // ===================================================================
+      function renderMaterialSection() {
+        const tabsContainer = document.getElementById('material-tabs');
+        tabsContainer.innerHTML = TOPICS_AK.map((t) => {
+          const active = t.code === state.activeTopicCode;
+          const isRead = state.readTopics.includes(t.code);
+          return `
+            <button data-topic-code="${t.code}" type="button"
+              class="topic-tab-btn rounded-xl border px-3 py-1.5 text-xs font-bold transition flex items-center gap-1.5 ${
+                active
+                  ? 'border-pumpkin bg-pumpkin text-voidBlack shadow-pumpkin'
+                  : 'border-softLavender/25 bg-midnightPurple/80 text-purple-100 hover:border-softLavender'
+              }">
+              <span>${t.code}.</span>
+              <span class="hidden sm:inline">${t.title.split(' ')[0]}</span>
+              ${isRead ? `<span class="${active ? 'text-voidBlack' : 'text-spookyMint'}">✓</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('material-read-count').textContent = `${state.readTopics.length}/${TOPICS_AK.length}`;
+
+        const topic = TOPICS_AK.find((t) => t.code === state.activeTopicCode) || TOPICS_AK[0];
+        const currentIdx = TOPICS_AK.findIndex((t) => t.code === topic.code);
+        const nextTopic = TOPICS_AK[currentIdx + 1] || null;
+
+        const detailView = document.getElementById('material-detail-view');
+        detailView.innerHTML = `
+          <!-- Header & Illustration -->
+          <div class="grid gap-6 lg:grid-cols-12 items-center spooky-subcard rounded-2xl p-5">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="inline-block rounded-full bg-pumpkin/20 px-3 py-1 text-xs font-bold text-pumpkinBright">
+                Materi ${topic.code} dari K
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                ${topic.code}. ${topic.title}
+              </h3>
+              <p class="text-sm sm:text-base leading-relaxed text-purple-100/90">
+                ${topic.concept}
+              </p>
+            </div>
+            <div class="lg:col-span-4 rounded-2xl bg-voidBlack/60 p-4 border border-softLavender/15">
+              ${getTopicIllustrationSVG(topic.svgType)}
+            </div>
+          </div>
+
+          <!-- Formula & Symbols -->
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="spooky-subcard rounded-2xl p-5 flex flex-col justify-center">
+              <div class="text-xs font-bold uppercase tracking-wider text-softLavender mb-2">Rumus Matematika</div>
+              <div class="rounded-xl bg-voidBlack/70 p-4 text-center text-base sm:text-lg text-pumpkinBright overflow-x-auto">
+                ${topic.formula}
+              </div>
+            </div>
+
+            <div class="spooky-subcard rounded-2xl p-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-softLavender mb-2">Keterangan Setiap Simbol</div>
+              <ul class="space-y-2 text-xs sm:text-sm text-purple-100/90">
+                ${topic.symbols.map((s) => `<li class="flex items-start gap-2"><span class="text-pumpkinBright font-bold">•</span><span>${s}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Halloween Worked Example & Step-by-Step Solution -->
+          <div class="spooky-subcard rounded-2xl p-5 border border-pumpkin/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-lg bg-pumpkin/20 px-3 py-1 text-xs font-bold text-pumpkinBright">
+                🎃 Contoh Soal: ${topic.exampleTitle}
+              </span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-white leading-relaxed">
+              ${topic.exampleProblem}
+            </p>
+
+            <div class="rounded-2xl bg-voidBlack/65 p-4 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-spookyMint">Pembahasan Langkah demi Langkah</div>
+              <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-purple-100/90 leading-relaxed">
+                ${topic.steps.map((st) => `<li>${st}</li>`).join('')}
+              </ol>
+              <div class="mt-3 rounded-xl border border-spookyMint/30 bg-spookyMint/10 p-3 text-xs sm:text-sm font-semibold text-spookyMint">
+                Kesimpulan: ${topic.conclusion}
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Material Button -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            ${
+              currentIdx > 0
+                ? `<button id="btn-prev-topic" type="button" class="btn-lavender rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold">
+                    ← Materi ${TOPICS_AK[currentIdx - 1].code}
+                  </button>`
+                : `<div></div>`
+            }
+
+            ${
+              nextTopic
+                ? `<button id="btn-next-topic" data-next-code="${nextTopic.code}" type="button" class="btn-pumpkin rounded-2xl px-6 py-3 font-display text-sm sm:text-base font-bold">
+                    Lanjut ke Materi ${nextTopic.code}: ${nextTopic.title} →
+                  </button>`
+                : `<button id="btn-finish-materials" type="button" class="btn-pumpkin rounded-2xl px-6 py-3 font-display text-sm sm:text-base font-bold">
+                    Lanjut ke Example &amp; Solution →
+                  </button>`
+            }
+          </div>
+        `;
+
+        // Bind topic tab clicks
+        tabsContainer.querySelectorAll('.topic-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.topicCode;
+            state.activeTopicCode = code;
+            if (!state.readTopics.includes(code)) state.readTopics.push(code);
+            saveState();
+            renderAllNavigationAndProgress();
+            renderMaterialSection();
+            typesetMath();
+          });
+        });
+
+        const prevBtn = document.getElementById('btn-prev-topic');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            const prevCode = TOPICS_AK[currentIdx - 1].code;
+            state.activeTopicCode = prevCode;
+            if (!state.readTopics.includes(prevCode)) state.readTopics.push(prevCode);
+            saveState();
+            renderAllNavigationAndProgress();
+            renderMaterialSection();
+            typesetMath();
+          });
+        }
+
+        const nextBtn = document.getElementById('btn-next-topic');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            const nextCode = nextBtn.dataset.nextCode;
+            state.activeTopicCode = nextCode;
+            if (!state.readTopics.includes(nextCode)) state.readTopics.push(nextCode);
+            saveState();
+            renderAllNavigationAndProgress();
+            renderMaterialSection();
+            document.getElementById('section-material').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            typesetMath();
+          });
+        }
+
+        const finishBtn = document.getElementById('btn-finish-materials');
+        if (finishBtn) {
+          finishBtn.addEventListener('click', () => navigateTo('examples'));
+        }
+
+        typesetMath();
+      }
+
+      // ===================================================================
+      // RENDER EXAMPLE & SOLUTION SECTION
+      // ===================================================================
+      function renderExamplesSection() {
+        const select = document.getElementById('example-filter');
+        const currentVal = select.value || 'ALL';
+        select.innerHTML = `<option value="ALL">Semua Topik (A–K)</option>` + TOPICS_AK.map((t) =>
+          `<option value="${t.code}">${t.code}. ${t.title}</option>`
+        ).join('');
+        select.value = currentVal;
+
+        const filtered = currentVal === 'ALL'
+          ? TOPICS_AK
+          : TOPICS_AK.filter((t) => t.code === currentVal);
+
+        const listEl = document.getElementById('examples-list');
+        listEl.innerHTML = filtered.map((t) => `
+          <article class="spooky-subcard rounded-2xl p-5 border border-softLavender/20 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-softLavender/15 px-3 py-1 text-xs font-bold text-softLavender">
+                Topik ${t.code} • ${t.title}
+              </span>
+              <span class="text-xs font-semibold text-pumpkinBright">🎃 ${t.exampleTitle}</span>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-white">
+              Soal: ${t.exampleProblem}
+            </p>
+
+            <div class="rounded-xl bg-voidBlack/65 p-4 space-y-2">
+              <div class="text-xs font-bold text-spookyMint uppercase">Langkah Penyelesaian:</div>
+              <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-purple-100/90">
+                ${t.steps.map((s) => `<li>${s}</li>`).join('')}
+              </ol>
+              <div class="pt-2 text-xs sm:text-sm font-bold text-pumpkinBright">
+                Hasil Akhir: ${t.conclusion}
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        typesetMath();
+      }
+
+      // ===================================================================
+      // MAGIC SIMULATION ENGINE (A. DICE, B. COIN, C. BASKET, D. VENN, E. TREE)
+      // ===================================================================
+      function renderSimulationSection() {
+        const tabs = ['dice', 'coin', 'basket', 'venn', 'tree'];
+        if (!state.usedSimTabs.includes(state.activeSimTab)) {
+          state.usedSimTabs.push(state.activeSimTab);
+          saveState();
+          renderAllNavigationAndProgress();
+        }
+
+        document.querySelectorAll('.sim-tab-btn').forEach((btn) => {
+          const active = btn.dataset.simTab === state.activeSimTab;
+          btn.className = active
+            ? 'sim-tab-btn rounded-2xl border-2 border-pumpkin bg-pumpkin/20 px-3 py-2.5 text-left transition shadow-pumpkin'
+            : 'sim-tab-btn rounded-2xl border border-softLavender/25 bg-midnightPurple/75 px-3 py-2.5 text-left hover:border-softLavender transition';
+        });
+
+        tabs.forEach((id) => {
+          const panel = document.getElementById(`sim-panel-${id}`);
+          if (panel) panel.classList.toggle('hidden', id !== state.activeSimTab);
+        });
+
+        if (state.activeSimTab === 'dice') renderDiceSim();
+        if (state.activeSimTab === 'coin') renderCoinSim();
+        if (state.activeSimTab === 'basket') renderBasketSim();
+        if (state.activeSimTab === 'venn') renderVennSim();
+        if (state.activeSimTab === 'tree') renderTreeSim();
+
+        typesetMath();
+      }
+
+      // --- A. MAGIC DICE ---
+      function rollDiceTimes(count) {
+        const visual = document.getElementById('dice-visual');
+        visual.classList.remove('animate-dice');
+        void visual.offsetWidth;
+        visual.classList.add('animate-dice');
+
+        let lastVal = 1;
+        for (let i = 0; i < count; i++) {
+          lastVal = Math.floor(Math.random() * 6) + 1;
+          state.diceRolls.push(lastVal);
+        }
+        document.getElementById('dice-face-num').textContent = String(lastVal);
+        playTone(380 + lastVal * 65, 0.12, 'triangle', 0.06);
+        saveState();
+        renderDiceSim();
+        typesetMath();
+      }
+
+      function renderDiceSim() {
+        const total = state.diceRolls.length;
+        const last = total > 0 ? state.diceRolls[total - 1] : '?';
+        document.getElementById('dice-face-num').textContent = String(last);
+        document.getElementById('dice-total-rolls').textContent = String(total);
+
+        const theoretical = 1 / 6;
+        const freqGrid = document.getElementById('dice-freq-table');
+        let cardsHtml = '';
+        for (let face = 1; face <= 6; face++) {
+          const count = state.diceRolls.filter((v) => v === face).length;
+          const rel = total > 0 ? (count / total) : 0;
+          const diff = total > 0 ? Math.abs(rel - theoretical) : 0;
+          cardsHtml += `
+            <div class="rounded-xl border border-softLavender/20 bg-voidBlack/65 p-2.5">
+              <div class="flex items-center justify-between font-bold text-white">
+                <span>Mata ${face}</span>
+                <span class="text-pumpkinBright">${count}x</span>
+              </div>
+              <div class="mt-1 text-[11px] text-softLavender">
+                f_rel = ${rel.toFixed(3)} (${(rel * 100).toFixed(1)}%)
+              </div>
+              <div class="text-[10px] text-purple-200/70">
+                Teoretis: 0.167 | Selisih: ${diff.toFixed(3)}
+              </div>
+            </div>
+          `;
+        }
+        freqGrid.innerHTML = cardsHtml;
+
+        const histEl = document.getElementById('dice-history');
+        if (total === 0) {
+          histEl.textContent = 'Belum ada riwayat lemparan.';
+        } else {
+          histEl.innerHTML = state.diceRolls.slice(-36).map((v) =>
+            `<span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-pumpkin/20 border border-pumpkin/40 font-bold text-pumpkinBright">${v}</span>`
+          ).join('');
+        }
+      }
+
+      // --- B. PUMPKIN COIN ---
+      function flipCoinTimes(count) {
+        const visual = document.getElementById('coin-visual');
+        visual.classList.remove('animate-coin');
+        void visual.offsetWidth;
+        visual.classList.add('animate-coin');
+
+        let lastSide = 'LABU';
+        for (let i = 0; i < count; i++) {
+          lastSide = Math.random() < 0.5 ? 'LABU' : 'KELELAWAR';
+          state.coinFlips.push(lastSide);
+        }
+        playTone(lastSide === 'LABU' ? 660 : 520, 0.14, 'sine', 0.06);
+        saveState();
+        renderCoinSim();
+        typesetMath();
+      }
+
+      function renderCoinSim() {
+        const total = state.coinFlips.length;
+        const labuCount = state.coinFlips.filter((s) => s === 'LABU').length;
+        const batCount = state.coinFlips.filter((s) => s === 'KELELAWAR').length;
+        const last = total > 0 ? state.coinFlips[total - 1] : 'LABU';
+
+        document.getElementById('coin-face-content').innerHTML = last === 'LABU'
+          ? `<span class="text-4xl">🎃</span><span class="font-display text-xs font-bold text-pumpkinBright mt-1">LABU</span>`
+          : `<span class="text-4xl">🦇</span><span class="font-display text-xs font-bold text-softLavender mt-1">KELELAWAR</span>`;
+
+        document.getElementById('coin-pumpkin-count').textContent = String(labuCount);
+        document.getElementById('coin-bat-count').textContent = String(batCount);
+        document.getElementById('coin-total-count').textContent = String(total);
+
+        const pLabu = total > 0 ? (labuCount / total).toFixed(2) : '0,00';
+        const pBat = total > 0 ? (batCount / total).toFixed(2) : '0,00';
+        document.getElementById('coin-pumpkin-rel').textContent = `f_rel = ${pLabu.replace('.', ',')}`;
+        document.getElementById('coin-bat-rel').textContent = `f_rel = ${pBat.replace('.', ',')}`;
+
+        const histEl = document.getElementById('coin-history');
+        if (total === 0) {
+          histEl.textContent = 'Belum ada lemparan koin.';
+        } else {
+          histEl.innerHTML = state.coinFlips.slice(-30).map((s) =>
+            `<span class="rounded-lg border px-2 py-1 text-xs font-bold ${
+              s === 'LABU'
+                ? 'border-pumpkin/45 bg-pumpkin/15 text-pumpkinBright'
+                : 'border-softLavender/45 bg-softLavender/15 text-lavenderGlow'
+            }">${s === 'LABU' ? '🎃 Labu' : '🦇 Kelelawar'}</span>`
+          ).join('');
+        }
+      }
+
+      // --- C. CANDY BASKET ---
+      function syncBasketInputsToState() {
+        const r = Math.max(0, Math.min(20, parseInt(document.getElementById('basket-red-input').value, 10) || 0));
+        const p = Math.max(0, Math.min(20, parseInt(document.getElementById('basket-purple-input').value, 10) || 0));
+        const w = Math.max(0, Math.min(20, parseInt(document.getElementById('basket-white-input').value, 10) || 0));
+        const mode = document.getElementById('basket-mode-select').value;
+
+        state.basket.red = r;
+        state.basket.purple = p;
+        state.basket.white = w;
+        state.basket.mode = mode;
+        resetBasketDrawsOnly();
+      }
+
+      function resetBasketDrawsOnly() {
+        state.basket.remRed = state.basket.red;
+        state.basket.remPurple = state.basket.purple;
+        state.basket.remWhite = state.basket.white;
+        state.basket.firstDraw = null;
+        state.basket.secondDraw = null;
+        state.basket.pFirst = null;
+        state.basket.pSecond = null;
+        saveState();
+        renderBasketSim();
+        typesetMath();
+      }
+
+      function pickCandyFromPool(pool) {
+        const total = pool.red + pool.purple + pool.white;
+        if (total <= 0) return null;
+        const rand = Math.random() * total;
+        if (rand < pool.red) return 'Merah';
+        if (rand < pool.red + pool.purple) return 'Ungu';
+        return 'Putih';
+      }
+
+      function drawFirstCandy() {
+        if (state.basket.firstDraw !== null) {
+          resetBasketDrawsOnly();
+        }
+        const total = state.basket.remRed + state.basket.remPurple + state.basket.remWhite;
+        if (total <= 0) {
+          showToast('Keranjang kosong! Atur jumlah permen terlebih dahulu.');
+          return;
+        }
+        const chosen = pickCandyFromPool({
+          red: state.basket.remRed,
+          purple: state.basket.remPurple,
+          white: state.basket.remWhite
+        });
+        const countOfChosen = chosen === 'Merah' ? state.basket.remRed : chosen === 'Ungu' ? state.basket.remPurple : state.basket.remWhite;
+        state.basket.firstDraw = chosen;
+        state.basket.pFirst = `${countOfChosen}/${total}`;
+
+        if (state.basket.mode === 'without') {
+          if (chosen === 'Merah') state.basket.remRed--;
+          if (chosen === 'Ungu') state.basket.remPurple--;
+          if (chosen === 'Putih') state.basket.remWhite--;
+        }
+
+        playTone(620, 0.12, 'triangle', 0.06);
+        saveState();
+        renderBasketSim();
+        typesetMath();
+      }
+
+      function drawSecondCandy() {
+        if (!state.basket.firstDraw) {
+          showToast('Ambil permen pertama terlebih dahulu!');
+          return;
+        }
+        if (state.basket.secondDraw !== null) {
+          showToast('Pengambilan kedua sudah dilakukan. Klik "Ulangi Simulasi" untuk mengulang.');
+          return;
+        }
+        const total = state.basket.remRed + state.basket.remPurple + state.basket.remWhite;
+        if (total <= 0) {
+          showToast('Tidak ada permen tersisa untuk pengambilan kedua.');
+          return;
+        }
+        const chosen = pickCandyFromPool({
+          red: state.basket.remRed,
+          purple: state.basket.remPurple,
+          white: state.basket.remWhite
+        });
+        const countOfChosen = chosen === 'Merah' ? state.basket.remRed : chosen === 'Ungu' ? state.basket.remPurple : state.basket.remWhite;
+        state.basket.secondDraw = chosen;
+        state.basket.pSecond = `${countOfChosen}/${total}`;
+
+        if (state.basket.mode === 'without') {
+          if (chosen === 'Merah') state.basket.remRed--;
+          if (chosen === 'Ungu') state.basket.remPurple--;
+          if (chosen === 'Putih') state.basket.remWhite--;
+        }
+
+        playTone(760, 0.14, 'triangle', 0.06);
+        saveState();
+        renderBasketSim();
+        typesetMath();
+      }
+
+      function renderBasketSim() {
+        const b = state.basket;
+        document.getElementById('basket-red-input').value = b.red;
+        document.getElementById('basket-purple-input').value = b.purple;
+        document.getElementById('basket-white-input').value = b.white;
+        document.getElementById('basket-mode-select').value = b.mode;
+
+        const remTotal = b.remRed + b.remPurple + b.remWhite;
+        const modeLabel = b.mode === 'with' ? 'Dengan Pengembalian (Kejadian Saling Bebas)' : 'Tanpa Pengembalian (Kejadian Bersyarat)';
+
+        document.getElementById('basket-status-box').innerHTML = `
+          <div class="spooky-subcard rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-base font-bold text-white">Sisa Permen di Keranjang</h4>
+              <span class="rounded-full bg-softLavender/15 px-2.5 py-1 text-[11px] font-bold text-softLavender">Total: ${remTotal}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="rounded-xl bg-voidBlack/70 p-2.5 border border-spookyRose/30">
+                <div class="text-spookyRose font-bold">🔴 Merah</div>
+                <div class="font-display text-xl font-bold text-white mt-0.5">${b.remRed}</div>
+              </div>
+              <div class="rounded-xl bg-voidBlack/70 p-2.5 border border-softLavender/30">
+                <div class="text-softLavender font-bold">🟣 Ungu</div>
+                <div class="font-display text-xl font-bold text-white mt-0.5">${b.remPurple}</div>
+              </div>
+              <div class="rounded-xl bg-voidBlack/70 p-2.5 border border-white/25">
+                <div class="text-white font-bold">⚪ Putih</div>
+                <div class="font-display text-xl font-bold text-white mt-0.5">${b.remWhite}</div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-midnightPurple/80 p-3 text-xs space-y-1">
+              <div>Pengambilan 1: <strong class="text-pumpkinBright">${b.firstDraw || 'Belum diambil'}</strong> ${b.pFirst ? `(Peluang = ${b.pFirst})` : ''}</div>
+              <div>Pengambilan 2: <strong class="text-softLavender">${b.secondDraw || 'Belum diambil'}</strong> ${b.pSecond ? `(Peluang = ${b.pSecond})` : ''}</div>
+            </div>
+          </div>
+
+          <div class="spooky-subcard rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm text-purple-100/90 leading-relaxed">
+            <div class="font-display text-base font-bold text-pumpkinBright">Analisis: ${modeLabel}</div>
+            ${
+              b.mode === 'with'
+                ? `<p>Karena permen <strong>dikembalikan</strong> ke keranjang setelah pengambilan pertama, banyaknya permen dan ruang sampel pada pengambilan kedua tetap sama. Maka kedua pengambilan merupakan <strong>kejadian saling bebas</strong>: $P(A \\cap B) = P(A) \\times P(B)$.</p>`
+                : `<p>Karena permen <strong>tidak dikembalikan</strong>, banyaknya permen di keranjang berkurang setelah pengambilan pertama. Peluang pengambilan kedua bergantung pada hasil pertama, sehingga merupakan <strong>kejadian bersyarat</strong>: $P(B \\mid A)$.</p>`
+            }
+          </div>
+        `;
+      }
+
+      // --- D. GHOST VENN DIAGRAM ---
+      function renderVennSim() {
+        const v = state.venn;
+        const pa = Number(v.pa);
+        const pb = Number(v.pb);
+        const maxOverlap = Math.max(0, Math.min(pa, pb, 0.45));
+        const pab = v.disjoint ? 0 : Math.min(Number(v.pab), maxOverlap);
+        state.venn.pab = pab;
+
+        const unionVal = Math.min(1, Math.max(0, pa + pb - pab));
+        const onlyA = Math.max(0, pa - pab);
+        const onlyB = Math.max(0, pb - pab);
+
+        document.getElementById('venn-pa-slider').value = pa;
+        document.getElementById('venn-pb-slider').value = pb;
+        const pabSlider = document.getElementById('venn-pab-slider');
+        pabSlider.max = maxOverlap.toFixed(2);
+        pabSlider.value = pab.toFixed(2);
+
+        document.getElementById('venn-pa-val').textContent = pa.toFixed(2);
+        document.getElementById('venn-pb-val').textContent = pb.toFixed(2);
+        document.getElementById('venn-pab-val').textContent = pab.toFixed(2);
+
+        const btnDisjoint = document.getElementById('btn-venn-disjoint');
+        const btnOverlap = document.getElementById('btn-venn-overlapping');
+        const overlapCtrl = document.getElementById('venn-overlap-control');
+
+        if (v.disjoint) {
+          btnDisjoint.className = 'rounded-xl border-2 border-spookyMint bg-spookyMint/20 px-3 py-2 text-xs font-bold text-spookyMint';
+          btnOverlap.className = 'rounded-xl border border-softLavender/25 bg-voidBlack/50 px-3 py-2 text-xs font-bold text-purple-200/75';
+          overlapCtrl.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+          btnOverlap.className = 'rounded-xl border-2 border-pumpkin bg-pumpkin/20 px-3 py-2 text-xs font-bold text-pumpkinBright';
+          btnDisjoint.className = 'rounded-xl border border-softLavender/25 bg-voidBlack/50 px-3 py-2 text-xs font-bold text-purple-200/75';
+          overlapCtrl.classList.remove('opacity-40', 'pointer-events-none');
+        }
+
+        // Adjust SVG circle spacing & intersection highlight
+        const circleA = document.getElementById('venn-circle-a');
+        const circleB = document.getElementById('venn-circle-b');
+        const interHighlight = document.getElementById('venn-intersection-highlight');
+        const interText = document.getElementById('venn-text-inter');
+
+        if (v.disjoint) {
+          circleA.setAttribute('cx', '132');
+          circleB.setAttribute('cx', '308');
+          interHighlight.setAttribute('opacity', '0');
+          interText.textContent = '∅ (0.00)';
+          interText.setAttribute('x', '220');
+          interText.setAttribute('fill', '#5ef2c6');
+          document.getElementById('venn-text-only-a').setAttribute('x', '132');
+          document.getElementById('venn-text-only-b').setAttribute('x', '308');
+        } else {
+          circleA.setAttribute('cx', '175');
+          circleB.setAttribute('cx', '265');
+          const rx = Math.max(8, Math.round(pab * 65));
+          interHighlight.setAttribute('rx', String(rx));
+          interHighlight.setAttribute('opacity', pab > 0 ? '0.68' : '0.12');
+          interText.textContent = pab.toFixed(2);
+          interText.setAttribute('x', '220');
+          interText.setAttribute('fill', '#ffffff');
+          document.getElementById('venn-text-only-a').setAttribute('x', '142');
+          document.getElementById('venn-text-only-b').setAttribute('x', '298');
+        }
+
+        document.getElementById('venn-text-only-a').textContent = onlyA.toFixed(2);
+        document.getElementById('venn-text-only-b').textContent = onlyB.toFixed(2);
+
+        document.getElementById('venn-formula-summary').innerHTML = `
+          <div class="font-bold text-white">Status: ${v.disjoint ? 'Kejadian Saling Lepas' : 'Kejadian Tidak Saling Lepas'}</div>
+          <div>$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$</div>
+          <div>$P(A \\cup B) = ${pa.toFixed(2)} + ${pb.toFixed(2)} - ${pab.toFixed(2)} = <strong class="text-spookyMint">${unionVal.toFixed(2)}</strong>$</div>
+        `;
+        typesetMath();
+      }
+
+      // --- E. MYSTERY TREE ---
+      function renderTreeSim() {
+        const path = state.treePath || 'LL';
+        const infoMap = {
+          LL: {
+            title: 'Jalur 1: Labu lalu Labu (L₁, L₂)',
+            step1: 'Pengambilan 1 (Labu): $\\frac{4}{6}$',
+            step2: 'Pengambilan 2 (Labu, sisa 3 labu dari 5 permen): $\\frac{3}{5}$',
+            calc: '$$P(L_1 \\cap L_2) = \\frac{4}{6} \\times \\frac{3}{5} = \\frac{12}{30} = \\frac{2}{5}$$'
+          },
+          LH: {
+            title: 'Jalur 2: Labu lalu Hantu (L₁, H₂)',
+            step1: 'Pengambilan 1 (Labu): $\\frac{4}{6}$',
+            step2: 'Pengambilan 2 (Hantu, sisa 2 hantu dari 5 permen): $\\frac{2}{5}$',
+            calc: '$$P(L_1 \\cap H_2) = \\frac{4}{6} \\times \\frac{2}{5} = \\frac{8}{30} = \\frac{4}{15}$$'
+          },
+          HL: {
+            title: 'Jalur 3: Hantu lalu Labu (H₁, L₂)',
+            step1: 'Pengambilan 1 (Hantu): $\\frac{2}{6}$',
+            step2: 'Pengambilan 2 (Labu, sisa 4 labu dari 5 permen): $\\frac{4}{5}$',
+            calc: '$$P(H_1 \\cap L_2) = \\frac{2}{6} \\times \\frac{4}{5} = \\frac{8}{30} = \\frac{4}{15}$$'
+          },
+          HH: {
+            title: 'Jalur 4: Hantu lalu Hantu (H₁, H₂)',
+            step1: 'Pengambilan 1 (Hantu): $\\frac{2}{6}$',
+            step2: 'Pengambilan 2 (Hantu, sisa 1 hantu dari 5 permen): $\\frac{1}{5}$',
+            calc: '$$P(H_1 \\cap H_2) = \\frac{2}{6} \\times \\frac{1}{5} = \\frac{2}{30} = \\frac{1}{15}$$'
+          }
+        };
+
+        document.querySelectorAll('.tree-path-btn').forEach((btn) => {
+          const active = btn.dataset.treePath === path;
+          btn.className = active
+            ? 'tree-path-btn rounded-xl border-2 border-pumpkin bg-pumpkin/20 px-3.5 py-2 text-xs font-bold text-pumpkinBright'
+            : 'tree-path-btn rounded-xl border border-softLavender/25 bg-midnightPurple/70 px-3.5 py-2 text-xs font-bold text-purple-200/80 hover:border-softLavender';
+        });
+
+        // Highlight leaf box
+        ['LL', 'LH', 'HL', 'HH'].forEach((k) => {
+          const leaf = document.getElementById(`leaf-${k}`);
+          if (leaf) {
+            leaf.setAttribute('stroke', k === path ? '#ff7b1c' : '#c99cff');
+            leaf.setAttribute('stroke-width', k === path ? '3' : '1.6');
+            leaf.setAttribute('fill', k === path ? '#2d145c' : '#180b33');
+          }
+        });
+
+        const info = infoMap[path] || infoMap.LL;
+        document.getElementById('tree-detail-card').innerHTML = `
+          <span class="rounded-full bg-pumpkin/20 px-3 py-1 text-xs font-bold text-pumpkinBright">Cabang Terpilih</span>
+          <h4 class="font-display text-lg font-bold text-white">${info.title}</h4>
+          <p class="text-xs sm:text-sm text-purple-100/90">${info.step1}</p>
+          <p class="text-xs sm:text-sm text-purple-100/90">${info.step2}</p>
+          <div class="rounded-xl bg-voidBlack/75 p-3 text-sm text-spookyMint overflow-x-auto">${info.calc}</div>
+          <p class="text-[11px] text-purple-200/75">
+            Catatan: Jumlah peluang seluruh ujung cabang pohon adalah $\\frac{12}{30} + \\frac{8}{30} + \\frac{8}{30} + \\frac{2}{30} = \\frac{30}{30} = 1$.
+          </p>
+        `;
+        typesetMath();
+      }
+
+      // ===================================================================
+      // RENDER HALLOWEEN QUIZ (10 PG + 7 ESSAY + 3 BONUS)
+      // ===================================================================
+      function renderQuizSection() {
+        document.querySelectorAll('.quiz-tab-btn').forEach((btn) => {
+          const active = btn.dataset.quizTab === state.activeQuizTab;
+          btn.className = active
+            ? 'quiz-tab-btn rounded-xl border-2 border-pumpkin bg-pumpkin/20 px-4 py-2 text-xs sm:text-sm font-bold text-pumpkinBright'
+            : 'quiz-tab-btn rounded-xl border border-softLavender/25 bg-midnightPurple/75 px-4 py-2 text-xs sm:text-sm font-bold text-purple-200/80 hover:border-softLavender';
+        });
+
+        document.getElementById('quiz-panel-pg').classList.toggle('hidden', state.activeQuizTab !== 'pg');
+        document.getElementById('quiz-panel-essay').classList.toggle('hidden', state.activeQuizTab !== 'essay');
+        document.getElementById('quiz-panel-bonus').classList.toggle('hidden', state.activeQuizTab !== 'bonus');
+
+        if (state.activeQuizTab === 'pg') renderPGPanel();
+        if (state.activeQuizTab === 'essay') renderEssayPanel();
+        if (state.activeQuizTab === 'bonus') renderBonusPanel();
+
+        typesetMath();
+      }
+
+      function renderPGPanel() {
+        const container = document.getElementById('quiz-panel-pg');
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        container.innerHTML = PG_QUESTIONS.map((q, idx) => {
+          const chosen = state.pgAnswers[idx];
+          const hasAnswered = chosen !== undefined;
+          const isCorrect = hasAnswered && chosen === q.correct;
+
+          return `
+            <div class="spooky-subcard rounded-2xl p-5 space-y-3 border border-softLavender/20">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-lg bg-softLavender/15 px-2.5 py-1 text-xs font-bold text-softLavender">
+                  Soal PG #${q.id} • ${q.topic}
+                </span>
+                <span class="text-xs font-bold text-pumpkinBright">10 Poin</span>
+              </div>
+
+              <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${q.q}</p>
+
+              <div class="grid gap-2 sm:grid-cols-1">
+                ${q.options.map((opt, oIdx) => {
+                  let styleClass = 'border-softLavender/25 bg-voidBlack/60 text-purple-100 hover:border-pumpkin';
+                  if (hasAnswered) {
+                    if (oIdx === q.correct) {
+                      styleClass = 'border-spookyMint bg-spookyMint/20 text-white font-semibold';
+                    } else if (oIdx === chosen) {
+                      styleClass = 'border-spookyRose bg-spookyRose/20 text-white';
+                    } else {
+                      styleClass = 'border-softLavender/15 bg-voidBlack/40 text-purple-200/60';
+                    }
+                  }
+                  return `
+                    <button data-pg-q="${idx}" data-pg-opt="${oIdx}" type="button"
+                      class="pg-option-btn w-full rounded-xl border px-4 py-2.5 text-left text-xs sm:text-sm transition flex items-center gap-3 ${styleClass}">
+                      <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-midnightPurple font-bold text-pumpkinBright">${letters[oIdx]}</span>
+                      <span>${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${
+                hasAnswered
+                  ? `<div class="rounded-xl border p-3.5 text-xs sm:text-sm space-y-1 ${
+                      isCorrect
+                        ? 'border-spookyMint/40 bg-spookyMint/10 text-spookyMint'
+                        : 'border-spookyRose/40 bg-spookyRose/10 text-pink-200'
+                    }">
+                      <div class="font-bold">
+                        ${isCorrect ? '✓ Benar! (+10 Poin)' : `✕ Kurang Tepat. Jawaban benar: ${letters[q.correct]}.`}
+                      </div>
+                      <div class="text-purple-100/90 font-normal">Pembahasan: ${q.explanation}</div>
+                    </div>`
+                  : `<div class="text-[11px] text-purple-200/65">Pilih salah satu jawaban untuk melihat notifikasi dan pembahasan.</div>`
+              }
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.pg-option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.pgQ);
+            const optIdx = Number(btn.dataset.pgOpt);
+            state.pgAnswers[qIdx] = optIdx;
+            if (optIdx === PG_QUESTIONS[qIdx].correct) {
+              playSuccessSound();
+              showToast(`Soal #${qIdx + 1} Benar! +10 Poin`, 'mint');
+            } else {
+              playWrongSound();
+              showToast(`Soal #${qIdx + 1} belum tepat, simak pembahasannya.`, 'pumpkin');
+            }
+            saveState();
+            renderAllNavigationAndProgress();
+            renderPGPanel();
+            typesetMath();
+          });
+        });
+      }
+
+      function renderEssayPanel() {
+        const container = document.getElementById('quiz-panel-essay');
+        container.innerHTML = ESSAY_QUESTIONS.map((eq) => {
+          const userAns = state.essayAnswers[eq.id] || '';
+          const revealed = !!state.essayRevealed[eq.id];
+          const scoreVal = state.essayScores[eq.id] ?? 80;
+
+          return `
+            <div class="spooky-subcard rounded-2xl p-5 space-y-3.5 border border-softLavender/20">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-lg bg-softLavender/15 px-2.5 py-1 text-xs font-bold text-softLavender">
+                  Essay ${eq.id} • ${eq.topic}
+                </span>
+                <span class="text-xs font-semibold text-pumpkinBright">Skor Penilaian: ${scoreVal}/100</span>
+              </div>
+
+              <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${eq.q}</p>
+
+              <textarea data-essay-input="${eq.id}" rows="3"
+                placeholder="Tuliskan konsep, rumus, langkah pengerjaan, dan hasil akhir di sini..."
+                class="essay-textarea w-full rounded-xl border border-softLavender/30 bg-voidBlack/75 p-3 text-xs sm:text-sm text-white placeholder-purple-300/40 focus:border-pumpkin focus:outline-none">${userAns}</textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button data-essay-submit="${eq.id}" type="button" class="essay-submit-btn btn-pumpkin rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">
+                  ${revealed ? 'Perbarui &amp; Lihat Pembahasan' : 'Kirim Jawaban &amp; Lihat Pembahasan'}
+                </button>
+
+                <!-- Teacher / Self Rubric Grading Control -->
+                <div class="flex items-center gap-2 rounded-xl border border-softLavender/25 bg-midnightPurple/80 px-3 py-1.5 text-xs">
+                  <label for="essay-score-${eq.id}" class="font-semibold text-softLavender">Penilaian Guru (0–100):</label>
+                  <input id="essay-score-${eq.id}" data-essay-score="${eq.id}" type="number" min="0" max="100" value="${scoreVal}"
+                    class="essay-score-input w-16 rounded-lg border border-pumpkin/40 bg-voidBlack px-2 py-1 text-center font-bold text-pumpkinBright" />
+                </div>
+              </div>
+
+              ${
+                revealed
+                  ? `<div class="rounded-2xl border border-spookyMint/35 bg-voidBlack/75 p-4 space-y-2 text-xs sm:text-sm">
+                      <div class="font-bold text-spookyMint">Alternatif Pembahasan Model:</div>
+                      <p class="text-purple-100/95 leading-relaxed">${eq.modelSolution}</p>
+                      <div class="rounded-xl bg-midnightPurple/90 p-3 text-xs text-lavenderGlow">
+                        <strong class="text-pumpkinBright">Kriteria Penilaian Rubrik:</strong> ${eq.rubric}
+                      </div>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.essay-textarea').forEach((ta) => {
+          ta.addEventListener('input', () => {
+            state.essayAnswers[ta.dataset.essayInput] = ta.value;
+            saveState();
+          });
+        });
+
+        container.querySelectorAll('.essay-submit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.essaySubmit;
+            const ta = container.querySelector(`[data-essay-input="${id}"]`);
+            state.essayAnswers[id] = ta ? ta.value : '';
+            state.essayRevealed[id] = true;
+            playSuccessSound();
+            showToast(`Jawaban Essay ${id} dikirim. Pembahasan & rubrik ditampilkan.`, 'mint');
+            saveState();
+            renderAllNavigationAndProgress();
+            renderEssayPanel();
+            typesetMath();
+          });
+        });
+
+        container.querySelectorAll('.essay-score-input').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            const id = inp.dataset.essayScore;
+            const val = Math.max(0, Math.min(100, Number(inp.value) || 0));
+            state.essayScores[id] = val;
+            saveState();
+            renderEssayPanel();
+            typesetMath();
+          });
+        });
+      }
+
+      function renderBonusPanel() {
+        const container = document.getElementById('quiz-panel-bonus');
+        const totalBonusEarned = getBonusPointsEarned();
+
+        container.innerHTML = `
+          <div class="rounded-2xl border border-pumpkin/40 bg-pumpkin/15 p-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-display text-base font-bold text-pumpkinBright">🕵️ Mystery Challenge (Poin Bonus Terpisah)</div>
+              <p class="text-xs text-purple-100/85">Poin bonus tidak tercampur dengan nilai utama kecuali diaktifkan oleh guru di halaman Mystery Score.</p>
+            </div>
+            <div class="rounded-xl bg-voidBlack/70 px-3.5 py-2 font-display text-sm font-bold text-spookyMint">
+              Bonus Terkumpul: ${totalBonusEarned} Poin
+            </div>
+          </div>
+        ` + BONUS_CHALLENGES.map((bq) => {
+          const ans = state.bonusAnswers[bq.id] || '';
+          const revealed = !!state.bonusRevealed[bq.id];
+          const claimed = !!state.bonusEarned[bq.id];
+
+          return `
+            <div class="spooky-subcard rounded-2xl p-5 space-y-3 border border-softLavender/25">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display text-base sm:text-lg font-bold text-white">${bq.title}</h4>
+                <span class="rounded-full bg-pumpkin/20 px-3 py-1 text-xs font-bold text-pumpkinBright">+${bq.points} Poin Bonus</span>
+              </div>
+
+              <p class="text-sm text-purple-100/95 leading-relaxed">${bq.q}</p>
+              <div class="text-xs text-softLavender">Petunjuk: ${bq.hint}</div>
+
+              <textarea data-bonus-input="${bq.id}" rows="2"
+                placeholder="Tulis langkah penyelesaian tantangan misteri..."
+                class="bonus-textarea w-full rounded-xl border border-softLavender/30 bg-voidBlack/75 p-3 text-xs sm:text-sm text-white focus:border-pumpkin focus:outline-none">${ans}</textarea>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button data-bonus-check="${bq.id}" type="button" class="bonus-check-btn btn-pumpkin rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">
+                  Periksa &amp; Klaim Bonus (+${bq.points})
+                </button>
+                ${claimed ? `<span class="text-xs font-bold text-spookyMint">✓ Bonus +${bq.points} Poin Tercatat</span>` : ''}
+              </div>
+
+              ${
+                revealed
+                  ? `<div class="rounded-xl border border-spookyMint/35 bg-voidBlack/75 p-3.5 text-xs sm:text-sm text-purple-100">
+                      <div class="font-bold text-spookyMint mb-1">Pembahasan Mystery Challenge:</div>
+                      <div>${bq.solution}</div>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.bonus-textarea').forEach((ta) => {
+          ta.addEventListener('input', () => {
+            state.bonusAnswers[ta.dataset.bonusInput] = ta.value;
+            saveState();
+          });
+        });
+
+        container.querySelectorAll('.bonus-check-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.bonusCheck;
+            const bq = BONUS_CHALLENGES.find((item) => item.id === id);
+            const ta = container.querySelector(`[data-bonus-input="${id}"]`);
+            state.bonusAnswers[id] = ta ? ta.value : '';
+            state.bonusRevealed[id] = true;
+            state.bonusEarned[id] = true;
+            playSuccessSound();
+            showToast(`Mystery Challenge selesai! +${bq.points} Poin Bonus tercatat.`, 'mint');
+            saveState();
+            renderAllNavigationAndProgress();
+            renderBonusPanel();
+            typesetMath();
+          });
+        });
+      }
+
+      // ===================================================================
+      // MYSTERY SCORE CALCULATIONS & RENDERING
+      // ===================================================================
+      function getPGScore() {
+        let correctCount = 0;
+        PG_QUESTIONS.forEach((q, idx) => {
+          if (state.pgAnswers[idx] === q.correct) correctCount++;
+        });
+        return { correctCount, score: correctCount * 10 };
+      }
+
+      function getEssayScore() {
+        const vals = ESSAY_QUESTIONS.map((eq) => Number(state.essayScores[eq.id] ?? 0));
+        const avg = vals.reduce((a, b) => a + b, 0) / ESSAY_QUESTIONS.length;
+        return Number(avg.toFixed(1));
+      }
+
+      function getBonusPointsEarned() {
+        return BONUS_CHALLENGES.reduce((sum, bq) => sum + (state.bonusEarned[bq.id] ? bq.points : 0), 0);
+      }
+
+      function getScoreCategory(finalScore) {
+        if (finalScore >= 90) {
+          return {
+            label: 'Master of Probability',
+            badgeClass: 'bg-spookyMint/20 text-spookyMint border border-spookyMint/40',
+            feedback: 'Luar biasa! Kamu menguasai konsep peluang, aturan penjumlahan & perkalian, serta kejadian bersyarat/saling bebas dengan sangat mantap. Teruskan tantangan tingkat lanjut!'
+          };
+        }
+        if (finalScore >= 80) {
+          return {
+            label: 'Probability Expert',
+            badgeClass: 'bg-pumpkin/20 text-pumpkinBright border border-pumpkin/40',
+            feedback: 'Hebat! Pemahamanmu sudah kuat pada sebagian besar materi peluang. Perhatikan ketelitian pada soal cerita bersyarat agar mencapai level Master of Probability.'
+          };
+        }
+        if (finalScore >= 70) {
+          return {
+            label: 'Probability Explorer',
+            badgeClass: 'bg-softLavender/20 text-lavenderGlow border border-softLavender/40',
+            feedback: 'Bagus! Kamu sudah mulai memahami dasar-dasar peluang. Coba ulangi simulasi interaktif dan periksa kembali contoh soal langkah demi langkah.'
+          };
+        }
+        return {
+          label: 'Keep Practicing',
+          badgeClass: 'bg-spookyRose/20 text-pink-200 border border-spookyRose/40',
+          feedback: 'Jangan menyerah! Peluang memang butuh latihan teliti. Baca kembali Mystery Material (A–K), coba Magic Simulation, lalu kerjakan latihan soal lagi.'
+        };
+      }
+
+      function renderScoreSection() {
+        const pg = getPGScore();
+        const essayAvg = getEssayScore();
+        const baseFinal = (pg.score + essayAvg) / 2;
+        const bonusPts = getBonusPointsEarned();
+        const includeBonus = !!state.includeBonusInFinal;
+        const displayedFinal = includeBonus ? Math.min(100, Number((baseFinal + bonusPts * 0.25).toFixed(1))) : Number(baseFinal.toFixed(1));
+        const cat = getScoreCategory(displayedFinal);
+
+        document.getElementById('score-pg-display').textContent = String(pg.score);
+        document.getElementById('score-pg-detail').textContent = `${pg.correctCount}/10 benar (10 poin/soal)`;
+
+        document.getElementById('score-essay-display').textContent = essayAvg.toFixed(1);
+        document.getElementById('score-essay-detail').textContent = `Rata-rata 7 soal essay (0–100)`;
+
+        document.getElementById('score-final-display').textContent = displayedFinal.toFixed(1);
+        document.getElementById('score-pct-display').textContent = `${displayedFinal.toFixed(0)}%`;
+        document.getElementById('score-bonus-note').textContent = `Bonus terpisah: ${bonusPts} poin`;
+
+        const badgeEl = document.getElementById('score-category-badge');
+        badgeEl.className = `rounded-full px-3.5 py-1 font-display text-sm font-bold ${cat.badgeClass}`;
+        badgeEl.textContent = cat.label;
+
+        document.getElementById('score-category-title').textContent = `Kategori: ${cat.label}`;
+        document.getElementById('score-feedback-text').textContent = cat.feedback;
+        document.getElementById('score-progress-fill').style.width = `${Math.min(100, displayedFinal)}%`;
+
+        const toggleBonus = document.getElementById('toggle-bonus-in-final');
+        toggleBonus.checked = includeBonus;
+        document.getElementById('score-bonus-points').textContent = String(bonusPts);
+        document.getElementById('score-adjusted-preview').textContent = includeBonus
+          ? `Bonus aktif: nilai dasar ${baseFinal.toFixed(1)} + penyesuaian bonus (${(bonusPts * 0.25).toFixed(1)}) = ${displayedFinal.toFixed(1)}`
+          : `Nilai utama tetap: (${pg.score} + ${essayAvg.toFixed(1)}) / 2 = ${baseFinal.toFixed(1)}`;
+      }
+
+      // ===================================================================
+      // RENDER REFLECTION ROOM (ALL 9 QUESTIONS)
+      // ===================================================================
+      function renderReflectionSection() {
+        const container = document.getElementById('reflection-questions-container');
+        container.innerHTML = REFLECTION_ITEMS.map((item) => {
+          if (item.type === 'choice') {
+            const selected = state.reflection.choices[item.id] || '';
+            return `
+              <div class="spooky-subcard rounded-2xl p-4 space-y-2.5">
+                <label class="block text-sm font-bold text-white">${item.label}</label>
+                <div class="flex flex-wrap gap-2">
+                  ${item.choices.map((ch) => {
+                    const active = selected === ch;
+                    return `
+                      <button type="button" data-ref-choice-q="${item.id}" data-ref-choice-val="${ch}"
+                        class="ref-choice-btn rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                          active
+                            ? 'border-pumpkin bg-pumpkin text-voidBlack font-bold'
+                            : 'border-softLavender/25 bg-voidBlack/60 text-purple-100 hover:border-softLavender'
+                        }">
+                        ${ch}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          const val = state.reflection.open[item.id] || '';
+          return `
+            <div class="spooky-subcard rounded-2xl p-4 space-y-2">
+              <label for="ref-open-${item.id}" class="block text-sm font-bold text-white">${item.label}</label>
+              <textarea id="ref-open-${item.id}" data-ref-open-q="${item.id}" rows="2"
+                placeholder="${item.placeholder}"
+                class="ref-open-input w-full rounded-xl border border-softLavender/30 bg-voidBlack/75 p-3 text-xs sm:text-sm text-white placeholder-purple-300/40 focus:border-pumpkin focus:outline-none">${val}</textarea>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.ref-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.reflection.choices[btn.dataset.refChoiceQ] = btn.dataset.refChoiceVal;
+            saveState();
+            renderReflectionSection();
+          });
+        });
+
+        container.querySelectorAll('.ref-open-input').forEach((ta) => {
+          ta.addEventListener('input', () => {
+            state.reflection.open[ta.dataset.refOpenQ] = ta.value;
+            saveState();
+          });
+        });
+
+        const savedBadge = document.getElementById('reflection-saved-badge');
+        savedBadge.classList.toggle('hidden', !state.reflection.savedAt);
+      }
+
+      // ===================================================================
+      // RENDER FORMULA BOOK (RANGKUMAN RUMUS)
+      // ===================================================================
+      function renderFormulaBook() {
+        const grid = document.getElementById('formula-book-grid');
+        grid.innerHTML = TOPICS_AK.map((t) => `
+          <div class="spooky-subcard rounded-2xl p-4 border border-softLavender/20 flex flex-col justify-between space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-sm sm:text-base font-bold text-pumpkinBright">${t.code}. ${t.title}</span>
+              <button type="button" data-jump-topic="${t.code}" class="jump-topic-btn text-[11px] font-semibold text-softLavender hover:underline">
+                Buka Materi →
+              </button>
+            </div>
+            <div class="rounded-xl bg-voidBlack/70 px-3 py-2.5 text-center text-sm sm:text-base text-white overflow-x-auto">
+              ${t.formula}
+            </div>
+            <div class="text-[11px] text-purple-200/75">
+              ${t.symbols.join(' • ')}
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.jump-topic-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeTopicCode = btn.dataset.jumpTopic;
+            if (!state.readTopics.includes(state.activeTopicCode)) {
+              state.readTopics.push(state.activeTopicCode);
+            }
+            saveState();
+            navigateTo('material');
+          });
+        });
+
+        typesetMath();
+      }
+
+      // ===================================================================
+      // GLOBAL EVENT LISTENERS & INITIALIZATION
+      // ===================================================================
+      function bindGlobalEvents() {
+        // Brand & Hero CTAs
+        document.getElementById('btn-brand-home').addEventListener('click', () => navigateTo('landing'));
+        document.getElementById('btn-start-adventure').addEventListener('click', () => navigateTo('guide'));
+        document.getElementById('btn-quick-formula').addEventListener('click', () => navigateTo('formulas'));
+
+        // Sidebar navigation
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+        });
+
+        document.getElementById('btn-open-sidebar').addEventListener('click', openMobileSidebar);
+        document.getElementById('btn-close-sidebar').addEventListener('click', closeMobileSidebar);
+        document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
+
+        // Prev / Next pager
+        document.getElementById('btn-prev-section').addEventListener('click', () => {
+          const idx = SECTION_ORDER.findIndex((s) => s.id === state.activeSection);
+          if (idx > 0) navigateTo(SECTION_ORDER[idx - 1].id);
+        });
+
+        document.getElementById('btn-next-section').addEventListener('click', () => {
+          const idx = SECTION_ORDER.findIndex((s) => s.id === state.activeSection);
+          if (idx < SECTION_ORDER.length - 1) navigateTo(SECTION_ORDER[idx + 1].id);
+        });
+
+        // Sound & Motion toggles
+        document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          renderAllNavigationAndProgress();
+          showToast(state.soundEnabled ? 'Efek suara diaktifkan.' : 'Efek suara dimatikan.', 'lavender');
+        });
+
+        document.getElementById('btn-toggle-motion').addEventListener('click', () => {
+          state.reducedMotion = !state.reducedMotion;
+          saveState();
+          renderAllNavigationAndProgress();
+          showToast(state.reducedMotion ? 'Mode gerak tenang aktif.' : 'Animasi Halloween aktif.', 'lavender');
+        });
+
+        // Badges Modal
+        const badgesModal = document.getElementById('badges-modal');
+        document.getElementById('btn-open-badges').addEventListener('click', () => {
+          renderBadgesModal();
+          badgesModal.classList.remove('hidden');
+          badgesModal.classList.add('flex');
+        });
+        document.getElementById('btn-close-badges').addEventListener('click', () => {
+          badgesModal.classList.add('hidden');
+          badgesModal.classList.remove('flex');
+        });
+        badgesModal.addEventListener('click', (e) => {
+          if (e.target === badgesModal) {
+            badgesModal.classList.add('hidden');
+            badgesModal.classList.remove('flex');
+          }
+        });
+
+        // Reset progress
+        document.getElementById('btn-reset-progress').addEventListener('click', () => {
+          const fresh = defaultState();
+          fresh.soundEnabled = state.soundEnabled;
+          fresh.reducedMotion = state.reducedMotion;
+          state = fresh;
+          saveState();
+          renderAllNavigationAndProgress();
+          renderMaterialSection();
+          renderExamplesSection();
+          renderSimulationSection();
+          renderQuizSection();
+          renderReflectionSection();
+          renderScoreSection();
+          navigateTo('landing');
+          showToast('Seluruh progres & data telah direset.', 'pumpkin');
+        });
+
+        // Examples filter
+        document.getElementById('example-filter').addEventListener('change', () => {
+          renderExamplesSection();
+        });
+
+        // Simulation tabs
+        document.querySelectorAll('.sim-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeSimTab = btn.dataset.simTab;
+            saveState();
+            renderSimulationSection();
+          });
+        });
+
+        // Dice controls
+        document.getElementById('btn-roll-dice-1').addEventListener('click', () => rollDiceTimes(1));
+        document.getElementById('btn-roll-dice-10').addEventListener('click', () => rollDiceTimes(10));
+        document.getElementById('btn-reset-dice').addEventListener('click', () => {
+          state.diceRolls = [];
+          saveState();
+          renderDiceSim();
+          typesetMath();
+          showToast('Simulasi Magic Dice diulang.', 'lavender');
+        });
+
+        // Coin controls
+        document.getElementById('btn-flip-coin-1').addEventListener('click', () => flipCoinTimes(1));
+        document.getElementById('btn-flip-coin-10').addEventListener('click', () => flipCoinTimes(10));
+        document.getElementById('btn-reset-coin').addEventListener('click', () => {
+          state.coinFlips = [];
+          saveState();
+          renderCoinSim();
+          typesetMath();
+          showToast('Simulasi Pumpkin Coin diulang.', 'lavender');
+        });
+
+        // Basket controls
+        ['basket-red-input', 'basket-purple-input', 'basket-white-input', 'basket-mode-select'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', syncBasketInputsToState);
+        });
+        document.getElementById('btn-draw-first').addEventListener('click', drawFirstCandy);
+        document.getElementById('btn-draw-second').addEventListener('click', drawSecondCandy);
+        document.getElementById('btn-draw-both').addEventListener('click', () => {
+          resetBasketDrawsOnly();
+          drawFirstCandy();
+          drawSecondCandy();
+        });
+        document.getElementById('btn-reset-basket').addEventListener('click', () => {
+          resetBasketDrawsOnly();
+          showToast('Simulasi Candy Basket diulang.', 'lavender');
+        });
+
+        // Venn controls
+        document.getElementById('btn-venn-disjoint').addEventListener('click', () => {
+          state.venn.disjoint = true;
+          state.venn.pab = 0;
+          saveState();
+          renderVennSim();
+        });
+        document.getElementById('btn-venn-overlapping').addEventListener('click', () => {
+          state.venn.disjoint = false;
+          if (state.venn.pab <= 0) state.venn.pab = 0.15;
+          saveState();
+          renderVennSim();
+        });
+        document.getElementById('venn-pa-slider').addEventListener('input', (e) => {
+          state.venn.pa = Number(e.target.value);
+          saveState();
+          renderVennSim();
+        });
+        document.getElementById('venn-pb-slider').addEventListener('input', (e) => {
+          state.venn.pb = Number(e.target.value);
+          saveState();
+          renderVennSim();
+        });
+        document.getElementById('venn-pab-slider').addEventListener('input', (e) => {
+          state.venn.disjoint = false;
+          state.venn.pab = Number(e.target.value);
+          saveState();
+          renderVennSim();
+        });
+        document.getElementById('btn-reset-venn').addEventListener('click', () => {
+          state.venn = { disjoint: false, pa: 0.40, pb: 0.35, pab: 0.15 };
+          saveState();
+          renderVennSim();
+          showToast('Simulasi Ghost Venn diulang.', 'lavender');
+        });
+
+        // Tree controls
+        document.querySelectorAll('.tree-path-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.treePath = btn.dataset.treePath;
+            saveState();
+            renderTreeSim();
+          });
+        });
+        document.getElementById('btn-reset-tree').addEventListener('click', () => {
+          state.treePath = 'LL';
+          saveState();
+          renderTreeSim();
+          showToast('Simulasi Mystery Tree diulang.', 'lavender');
+        });
+
+        // Quiz tabs & buttons
+        document.querySelectorAll('.quiz-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeQuizTab = btn.dataset.quizTab;
+            saveState();
+            renderQuizSection();
+          });
+        });
+
+        document.getElementById('btn-go-score-from-quiz').addEventListener('click', () => navigateTo('score'));
+        document.getElementById('btn-retry-from-score').addEventListener('click', () => navigateTo('quiz'));
+
+        document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+          state.pgAnswers = {};
+          state.essayAnswers = {};
+          state.essayRevealed = {};
+          state.essayScores = { E1: 80, E2: 80, E3: 80, E4: 80, E5: 80, E6: 80, E7: 80 };
+          state.bonusAnswers = {};
+          state.bonusRevealed = {};
+          state.bonusEarned = {};
+          saveState();
+          renderAllNavigationAndProgress();
+          renderQuizSection();
+          renderScoreSection();
+          showToast('Kuis berhasil diulang dari awal!', 'pumpkin');
+        });
+
+        // Score bonus toggle
+        document.getElementById('toggle-bonus-in-final').addEventListener('change', (e) => {
+          state.includeBonusInFinal = e.target.checked;
+          saveState();
+          renderScoreSection();
+        });
+
+        // Reflection form submit & clear
+        document.getElementById('reflection-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.reflection.savedAt = new Date().toISOString();
+          saveState();
+          renderAllNavigationAndProgress();
+          renderReflectionSection();
+          playSuccessSound();
+          showToast('Refleksi berhasil disimpan!', 'mint');
+        });
+
+        document.getElementById('btn-clear-reflection').addEventListener('click', () => {
+          state.reflection = { choices: {}, open: {}, savedAt: null };
+          saveState();
+          renderAllNavigationAndProgress();
+          renderReflectionSection();
+          showToast('Isian refleksi dibersihkan.', 'lavender');
+        });
+      }
+
+      // Boot application
+      initAmbientDecor();
+      bindGlobalEvents();
+      renderMaterialSection();
+      renderExamplesSection();
+      renderSimulationSection();
+      renderQuizSection();
+      renderReflectionSection();
+      renderScoreSection();
+      renderFormulaBook();
+      navigateTo(state.activeSection || 'landing');
+      typesetMath();
+    })();
+  </script>
+</body>
+</html>
